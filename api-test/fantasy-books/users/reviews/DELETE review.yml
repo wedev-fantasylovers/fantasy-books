@@ -1,0 +1,15 @@
+info:
+  name: DELETE review
+  type: http
+
+http:
+  method: DELETE
+  url: http://localhost:3000/users/1/reviews/1
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
