@@ -1,4 +1,5 @@
 import express from "express";
+import booksRouter from "./routes/books.router.js";
 
 const app = express();
 
@@ -13,3 +14,5 @@ app.get("/", (req, res) => {
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
 });
+
+app.use("/books/", booksRouter);
