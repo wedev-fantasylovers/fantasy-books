@@ -1,0 +1,32 @@
+import * as usersRepository from "../repositories/users.repository.js";
+import * as userFavoritesRepository from "../repositories/user_favorites.repository.js";
+import * as usersReadRepository from "../repositories/users_read.repository.js";
+import * as reviewsRepository from "../repositories/reviews.repository.js";
+
+export async function getUser(id) {
+  const user = await usersRepository.getUser(id);
+  const userFavorites = await userFavoritesRepository.getUserFavorites(id);
+  const readBooks = await usersReadRepository.getUsersRead(id);
+  const reviews = await reviewsRepository.getUserReview(id);
+
+  return {
+    ...user,
+    readBooks: (readBooks ?? []).map((book) => ({
+      id: book.user_read_id,
+      title: book.book,
+    })),
+
+    favorites: (userFavorites ?? []).map((book) => ({
+      id: book.user_favorite_id,
+      title: book.book,
+    })),
+
+    reviews: (reviews ?? []).map((review) => ({
+      id: review.review_id,
+      book: review.book,
+      description: review.description,
+      rating: review.rating,
+      date_created: review.date_created,
+    })),
+  };
+}

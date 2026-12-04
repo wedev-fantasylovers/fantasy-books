@@ -9,13 +9,15 @@ export async function getAllReviews() {
 }
 export async function getUserReview(id) {
   const result = await pool.query(
-    /*sql*/ `SELECT * FROM reviews WHERE user_fk = $1`,
+    /*sql*/ `SELECT reviews.review_id, reviews.description, reviews.date_created, reviews.user_fk, ratings.rating as rating, books.title as book FROM reviews
+inner join books on reviews.book_fk = books.book_id
+inner join ratings on reviews.rating_fk = ratings.rating_id WHERE reviews.user_fk = $1`,
     [id],
   );
   if (result.rows === 0) {
     return null;
   } else {
-    return result.rows[0];
+    return result.rows;
   }
 }
 
