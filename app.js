@@ -1,6 +1,6 @@
 import express from "express";
 import booksRouter from "./routes/books.router.js";
-
+import errorHandler from "./errorhandling/errorhandler.js";
 const app = express();
 
 app.use(express.json());
@@ -16,3 +16,4 @@ app.listen(port, () => {
 });
 
 app.use("/books/", booksRouter);
+app.use(errorHandler);
