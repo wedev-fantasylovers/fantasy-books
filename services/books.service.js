@@ -3,7 +3,7 @@ import * as categoriesRepository from "../repositories/categories.repository.js"
 import * as reviewsRepository from "../repositories/reviews.repository.js";
 
 export async function getBook(id) {
-  const book = await booksRepository.getSingleBook(id);
+  const book = await booksRepository.getBook(id);
   if (!book) return null;
 
   const categories = await categoriesRepository.getBookCategory(id);
