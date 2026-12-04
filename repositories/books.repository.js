@@ -19,7 +19,7 @@ export async function getAllBooks() {
   );
   return result.rows;
 }
-export async function getSingelBook(id) {
+export async function getSingleBook(id) {
   const result = await pool.query(
     /*sql*/ `SELECT book_id, title,
       description,
