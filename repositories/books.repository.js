@@ -36,7 +36,7 @@ export async function getSingelBook(id) {
       ON books.author_fk = authors.author_id WHERE books.book_id = $1`,
     [id],
   );
-  if (result.rows === 0) {
+  if (result.rows.length === 0) {
     return null;
   } else {
     return result.rows[0];
