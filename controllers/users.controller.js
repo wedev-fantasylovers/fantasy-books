@@ -2,6 +2,7 @@ import CreateUserDto from "../dtos/createUser.dto.js";
 import UpdateUserDto from "../dtos/updateUsers.dto.js";
 import HTTPError from "../errorhandling/HTTPError.js";
 import * as usersService from "../services/users.service.js";
+import * as usersRepository from "../repositories/users.repository.js";
 
 export async function getUser(req, res) {
   const id = req.params.id;
@@ -29,4 +30,12 @@ export async function updateUser(req, res) {
     throw new HTTPError(404, "The user you're trying to update doe not exist");
 
   res.status(200).json(updatedUser);
+}
+
+export async function deleteUser(req, res) {
+  const id = req.params.id;
+  const deleted = await usersRepository.deleteUser(id);
+  if (!deleted) throw new HTTPError(404, "There was a problem deleting the user");
+
+  res.sendStatus(204);
 }
