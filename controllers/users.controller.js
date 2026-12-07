@@ -3,6 +3,7 @@ import UpdateUserDto from "../dtos/updateUsers.dto.js";
 import HTTPError from "../errorhandling/HTTPError.js";
 import * as usersService from "../services/users.service.js";
 import * as usersRepository from "../repositories/users.repository.js";
+import CreateReviewDto from "../dtos/createReview.dto.js";
 
 export async function getUser(req, res) {
   const id = req.params.id;
@@ -15,8 +16,7 @@ export async function createUser(req, res) {
   const data = req.body;
   const user = CreateUserDto.parse(data);
   const newUser = await usersService.createUser(user);
-  if (!newUser)
-    throw new HTTPError(500, "There was a problem creating your user");
+  if (!newUser) throw new HTTPError(500, "There was a problem creating your user");
   res.status(201).json(newUser);
 }
 
@@ -26,8 +26,7 @@ export async function updateUser(req, res) {
   const changes = UpdateUserDto.parse(data);
 
   const updatedUser = await usersService.updateUser(id, changes);
-  if (!updatedUser)
-    throw new HTTPError(404, "The user you're trying to update doe not exist");
+  if (!updatedUser) throw new HTTPError(404, "The user you're trying to update doe not exist");
 
   res.status(200).json(updatedUser);
 }
@@ -38,4 +37,14 @@ export async function deleteUser(req, res) {
   if (!deleted) throw new HTTPError(404, "There was a problem deleting the user");
 
   res.sendStatus(204);
+}
+
+export async function createReview(req, res) {
+  const userId = req.params.id;
+  const data = req.body;
+  const reviewData = CreateReviewDto.parse(data);
+  const review = { ...reviewData, user_fk: userId };
+  const newReview = await usersService.createReview(review);
+  if (!newReview) throw new HTTPError(500, "There was a problem creating the review");
+  res.status(201).json(newReview);
 }
