@@ -5,6 +5,7 @@ import * as usersService from "../services/users.service.js";
 import * as usersRepository from "../repositories/users.repository.js";
 import CreateReviewDto from "../dtos/createReview.dto.js";
 import * as reviewsRepository from "../repositories/reviews.repository.js";
+import * as userFavoriteRepository from "../repositories/user_favorites.repository.js";
 
 export async function getUser(req, res) {
   const id = req.params.id;
@@ -35,8 +36,7 @@ export async function updateUser(req, res) {
 export async function deleteUser(req, res) {
   const id = req.params.id;
   const deleted = await usersRepository.deleteUser(id);
-  if (!deleted)
-    throw new HTTPError(404, "There was a problem deleting the user");
+  if (!deleted) throw new HTTPError(404, "There was a problem deleting the user");
 
   res.sendStatus(204);
 }
@@ -52,12 +52,19 @@ export async function createReview(req, res) {
   res.status(201).json(newReview);
 }
 
-
 export async function deleteReview(req, res) {
   const userId = req.params.userId;
   const reviewId = req.params.reviewId;
   const deleted = await reviewsRepository.deleteReview(userId, reviewId);
 
   if (!deleted) throw new HTTPError(404, "This review doesn't exist");
+  res.sendStatus(204);
+}
+
+export async function deleteFavorite(req, res) {
+  const userId = req.params.userId;
+  const bookId = req.params.bookId;
+  const deleted = await userFavoriteRepository.deleteFavorite(userId, bookId);
+  if (!deleted) throw new HTTPError(404, "This book doesn't exist");
   res.sendStatus(204);
 }

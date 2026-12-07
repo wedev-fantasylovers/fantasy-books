@@ -1,10 +1,11 @@
 info:
   name: DELETE favorite
   type: http
+  seq: 1
 
 http:
   method: DELETE
-  url: http://localhost:3000/users/favorites/1
+  url: http://localhost:3000/users/20/favorites/13
   auth: inherit
 
 settings:
