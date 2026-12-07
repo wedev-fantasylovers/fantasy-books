@@ -50,3 +50,9 @@ export async function createReview(review) {
   if (!newReviewId) return null;
   return newReviewId;
 }
+
+export async function createFavorite(userId, bookId) {
+  const newFavoriteId = await userFavoritesRepository.createFavorite(userId, bookId);
+  if (!newFavoriteId) return null;
+  return newFavoriteId;
+}

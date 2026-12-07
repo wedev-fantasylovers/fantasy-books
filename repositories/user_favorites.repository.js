@@ -12,3 +12,13 @@ INNER JOIN books ON user_favorites.book_fk = books.book_id WHERE user_favorites.
     return result.rows;
   }
 }
+
+// vil vi hellere have book_title (og evt. book_id) frem for user_fk og book_fk i JSON???
+
+export async function createFavorite(userId, bookId) {
+  const result = await pool.query(
+    /*sql*/ `INSERT INTO user_favorites (user_fk, book_fk) VALUES ($1, $2) RETURNING user_favorite_id, user_fk, book_fk`,
+    [userId, bookId],
+  );
+  return result.rows[0] ?? null;
+}
