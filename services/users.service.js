@@ -5,6 +5,7 @@ import * as reviewsRepository from "../repositories/reviews.repository.js";
 
 export async function getUser(id) {
   const user = await usersRepository.getUser(id);
+    if (!user) return null;
   const userFavorites = await userFavoritesRepository.getUserFavorites(id);
   const readBooks = await usersReadRepository.getUsersRead(id);
   const reviews = await reviewsRepository.getUserReview(id);
@@ -35,4 +36,11 @@ export async function createUser(user) {
   const newId = await usersRepository.createUser(user);
   if (!newId) return null;
   return getUser(newId);
+}
+
+export async function updateUser(id, changes) {
+  const updateResult = await usersRepository.updateUser(changes, id);
+  if (!updateResult) return null;
+
+  return getUser(id);
 }

@@ -1,4 +1,5 @@
 import CreateUserDto from "../dtos/createUser.dto.js";
+import UpdateUserDto from "../dtos/updateUsers.dto.js";
 import HTTPError from "../errorhandling/HTTPError.js";
 import * as usersService from "../services/users.service.js";
 import * as usersRepository from "../repositories/users.repository.js";
@@ -14,8 +15,21 @@ export async function createUser(req, res) {
   const data = req.body;
   const user = CreateUserDto.parse(data);
   const newUser = await usersService.createUser(user);
-  if (!newUser) throw new HTTPError(500, "There was a problem creating your user");
+  if (!newUser)
+    throw new HTTPError(500, "There was a problem creating your user");
   res.status(201).json(newUser);
+}
+
+export async function updateUser(req, res) {
+  const id = req.params.id;
+  const data = req.body;
+  const changes = UpdateUserDto.parse(data);
+
+  const updatedUser = await usersService.updateUser(id, changes);
+  if (!updatedUser)
+    throw new HTTPError(404, "The user you're trying to update doe not exist");
+
+  res.status(200).json(updatedUser);
 }
 
 export async function deleteUser(req, res) {
