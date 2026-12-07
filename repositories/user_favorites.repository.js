@@ -22,3 +22,12 @@ export async function createFavorite(userId, bookId) {
   );
   return result.rows[0] ?? null;
 }
+
+export async function deleteFavorite(userId, bookId) {
+  const result = await pool.query(
+    /*sql*/ `DELETE FROM user_favorites 
+                                          WHERE user_fk = $1 AND book_fk = $2`,
+    [userId, bookId],
+  );
+  return result.rowCount > 0;
+}
