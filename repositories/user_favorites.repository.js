@@ -12,3 +12,12 @@ INNER JOIN books ON user_favorites.book_fk = books.book_id WHERE user_favorites.
     return result.rows;
   }
 }
+
+export async function deleteFavorite(userId, bookId) {
+  const result = await pool.query(
+    /*sql*/ `DELETE FROM user_favorites 
+                                          WHERE user_fk = $1 AND book_fk = $2`,
+    [userId, bookId],
+  );
+  return result.rowCount > 0;
+}
