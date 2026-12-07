@@ -34,3 +34,11 @@ inner join ratings on reviews.rating_fk = ratings.rating_id WHERE reviews.book_f
     return result.rows;
   }
 }
+
+export async function deleteReview(userId, reviewId) {
+  const result = await pool.query(
+    /*sql*/ `DELETE FROM reviews WHERE user_fk=$1 AND review_id = $2`,
+    [userId, reviewId],
+  );
+  return result.rowCount > 0;
+}
