@@ -28,3 +28,12 @@ export async function createUser(user) {
     return result.rows[0].user_id;
   }
 }
+
+export async function updateUser(changes, id) {
+  const result = await pool.query(
+    /*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`,
+    [changes.firstname, changes.lastname, id],
+  );
+
+  return result.rows[0]?.user_id ?? null;
+}
