@@ -54,3 +54,10 @@ export async function createReview(review) {
     return result.rows[0];
   }
 }
+export async function deleteReview(userId, reviewId) {
+  const result = await pool.query(
+    /*sql*/ `DELETE FROM reviews WHERE user_fk=$1 AND review_id = $2`,
+    [userId, reviewId],
+  );
+  return result.rowCount > 0;
+}

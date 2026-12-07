@@ -41,10 +41,18 @@ export async function deleteUser(id) {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-    await client.query(/*sql*/ `DELETE FROM user_favorites WHERE user_fk = $1`, [id]);
-    await client.query(/*sql*/ `DELETE FROM users_read WHERE user_fk = $1`, [id]);
+    await client.query(
+      /*sql*/ `DELETE FROM user_favorites WHERE user_fk = $1`,
+      [id],
+    );
+    await client.query(/*sql*/ `DELETE FROM users_read WHERE user_fk = $1`, [
+      id,
+    ]);
     await client.query(/*sql*/ `DELETE FROM reviews WHERE user_fk = $1`, [id]);
-    const del = await client.query(/*sql*/ `DELETE FROM users WHERE user_id = $1`, [id]);
+    const del = await client.query(
+      /*sql*/ `DELETE FROM users WHERE user_id = $1`,
+      [id],
+    );
     await client.query("COMMIT");
     return del.rowCount > 0;
   } catch (err) {
@@ -54,3 +62,6 @@ export async function deleteUser(id) {
     client.release();
   }
 }
+
+
+
