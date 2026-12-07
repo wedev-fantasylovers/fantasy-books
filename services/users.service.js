@@ -30,3 +30,9 @@ export async function getUser(id) {
     })),
   };
 }
+
+export async function createUser(user) {
+  const newId = await usersRepository.createUser(user);
+  if (!newId) return null;
+  return getUser(newId);
+}
