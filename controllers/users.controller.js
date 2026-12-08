@@ -62,19 +62,19 @@ export async function deleteReview(req, res) {
 
 // FAVORITES
 
-export async function createFavorite(req, res) {
+export async function addFavorite(req, res) {
   const userId = req.params.userId;
   const bookId = req.params.bookId;
-  const newFavorite = await usersService.createFavorite(userId, bookId);
+  const newFavorite = await usersService.addFavorite(userId, bookId);
 
   if (!newFavorite) throw new HTTPError(500, "There was a problem adding this book to your favorites");
   res.status(201).json(newFavorite);
 }
 
-export async function deleteFavorite(req, res) {
+export async function removeFavorite(req, res) {
   const userId = req.params.userId;
   const bookId = req.params.bookId;
-  const deleted = await usersRepository.deleteFavorite(userId, bookId);
+  const deleted = await usersRepository.removeFavorite(userId, bookId);
   if (!deleted) throw new HTTPError(404, "This book doesn't exist");
   res.sendStatus(204);
 }

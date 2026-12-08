@@ -82,12 +82,12 @@ INNER JOIN books ON user_favorites.book_id = books.book_id WHERE user_favorites.
 
 // vil vi hellere have book_title (og evt. book_id) frem for user_fk og book_fk i JSON???
 
-export async function createFavorite(userId, bookId) {
+export async function addFavorite(userId, bookId) {
   const result = await pool.query(/*sql*/ `INSERT INTO user_favorites (user_id, book_id) VALUES ($1, $2) RETURNING user_id, book_id`, [userId, bookId]);
   return result.rows[0] ?? null;
 }
 
-export async function deleteFavorite(userId, bookId) {
+export async function removeFavorite(userId, bookId) {
   const result = await pool.query(
     /*sql*/ `DELETE FROM user_favorites 
                                           WHERE user_id = $1 AND book_id = $2`,
