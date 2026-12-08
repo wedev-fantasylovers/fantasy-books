@@ -12,7 +12,7 @@ http:
       {
          "description": "Not really for me",
           "date_created": "2026-05-03",
-          "book_id": 18,
+          "book_id": 30,
           "rating_id": 1
       }
   auth: inherit

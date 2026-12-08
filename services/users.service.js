@@ -1,13 +1,11 @@
 import * as usersRepository from "../repositories/users.repository.js";
-import * as userFavoritesRepository from "../repositories/user_favorites.repository.js";
-import * as usersReadRepository from "../repositories/users_read.repository.js";
 import * as reviewsRepository from "../repositories/reviews.repository.js";
 
 export async function getUser(id) {
   const user = await usersRepository.getUser(id);
   if (!user) return null;
-  const userFavorites = await userFavoritesRepository.getUserFavorites(id);
-  const readBooks = await usersReadRepository.getUsersRead(id);
+  const userFavorites = await usersRepository.getUserFavorites(id);
+  const readBooks = await usersRepository.getUsersRead(id);
   const reviews = await reviewsRepository.getUserReview(id);
 
   return {
@@ -52,7 +50,7 @@ export async function createReview(review) {
 }
 
 export async function createFavorite(userId, bookId) {
-  const newFavoriteId = await userFavoritesRepository.createFavorite(userId, bookId);
+  const newFavoriteId = await usersRepository.createFavorite(userId, bookId);
   if (!newFavoriteId) return null;
   return newFavoriteId;
 }
