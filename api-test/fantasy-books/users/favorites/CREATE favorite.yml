@@ -4,8 +4,8 @@ info:
   seq: 1
 
 http:
-  method: POST
-  url: http://localhost:3000/users/1/favorites
+  method: PUT
+  url: http://localhost:3000/users/1/favorites/2
   auth: inherit
 
 settings:
