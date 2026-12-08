@@ -11,4 +11,5 @@ usersRouter.post("/:id/reviews", usersController.createReview);
 usersRouter.delete("/:userId/reviews/:reviewId", usersController.deleteReview);
 usersRouter.put("/:userId/favorites/:bookId", usersController.addFavorite);
 usersRouter.delete("/:userId/favorites/:bookId", usersController.removeFavorite);
+usersRouter.patch("/:userId/currently-reading/:bookId", usersController.updateCurrentlyReading);
 export default usersRouter;
