@@ -5,7 +5,7 @@ export async function getUser(id) {
     /*sql*/ `SELECT user_id, username, firstname, lastname, user_created, books.title AS currently_reading 
                                           FROM users 
                                           LEFT JOIN books 
-                                          ON users.currently_reading_fk = books.book_id 
+                                          ON users.currently_reading_id = books.book_id 
                                           WHERE users.user_id = $1`,
     [id],
   );
@@ -30,10 +30,7 @@ export async function createUser(user) {
 }
 
 export async function updateUser(changes, id) {
-  const result = await pool.query(
-    /*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`,
-    [changes.firstname, changes.lastname, id],
-  );
+  const result = await pool.query(/*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`, [changes.firstname, changes.lastname, id]);
 
   return result.rows[0]?.user_id ?? null;
 }
@@ -41,18 +38,10 @@ export async function deleteUser(id) {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-    await client.query(
-      /*sql*/ `DELETE FROM user_favorites WHERE user_fk = $1`,
-      [id],
-    );
-    await client.query(/*sql*/ `DELETE FROM users_read WHERE user_fk = $1`, [
-      id,
-    ]);
+    await client.query(/*sql*/ `DELETE FROM user_favorites WHERE user_fk = $1`, [id]);
+    await client.query(/*sql*/ `DELETE FROM users_read WHERE user_fk = $1`, [id]);
     await client.query(/*sql*/ `DELETE FROM reviews WHERE user_fk = $1`, [id]);
-    const del = await client.query(
-      /*sql*/ `DELETE FROM users WHERE user_id = $1`,
-      [id],
-    );
+    const del = await client.query(/*sql*/ `DELETE FROM users WHERE user_id = $1`, [id]);
     await client.query("COMMIT");
     return del.rowCount > 0;
   } catch (err) {
@@ -62,6 +51,3 @@ export async function deleteUser(id) {
     client.release();
   }
 }
-
-
-

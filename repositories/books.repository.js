@@ -15,7 +15,7 @@ export async function getAllBooks() {
       AS author
       FROM books
       INNER JOIN authors
-      ON books.author_fk = authors.author_id`,
+      ON books.author_id = authors.author_id`,
   );
   return result.rows;
 }
@@ -33,7 +33,7 @@ export async function getBook(id) {
       AS author
       FROM books
       INNER JOIN authors
-      ON books.author_fk = authors.author_id WHERE books.book_id = $1`,
+      ON books.author_id = authors.author_id WHERE books.book_id = $1`,
     [id],
   );
   if (result.rows.length === 0) {
