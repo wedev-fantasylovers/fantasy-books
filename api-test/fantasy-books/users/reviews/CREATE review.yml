@@ -5,15 +5,15 @@ info:
 
 http:
   method: POST
-  url: http://localhost:3000/users/1/reviews
+  url: http://localhost:3000/users/5/reviews
   body:
     type: json
     data: |-
       {
-         "description": "I loved the dragons, less so the pacing.",
+         "description": "Not really for me",
           "date_created": "2026-05-03",
-          "book_fk": 18,
-          "rating_fk": 4
+          "book_id": 18,
+          "rating_id": 1
       }
   auth: inherit
 
