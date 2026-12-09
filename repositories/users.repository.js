@@ -2,11 +2,7 @@ import { pool } from "../db.js";
 
 export async function getUser(id) {
   const result = await pool.query(
-    /*sql*/ `SELECT user_id, username, firstname, lastname, user_created, books.title AS currently_reading 
-                                          FROM users 
-                                          LEFT JOIN books 
-                                          ON users.currently_reading_id = books.book_id 
-                                          WHERE users.user_id = $1`,
+    /*sql*/ `SELECT * FROM users WHERE user_id = $1`,
     [id],
   );
   if (result.rows.length === 0) {
