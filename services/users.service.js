@@ -43,6 +43,13 @@ export async function updateUser(id, updatedUserData) {
   return getUser(id);
 }
 
+export async function deleteUser(id) {
+  await usersRepository.removeAllFavorites(id);
+  await usersRepository.removeAllRead(id);
+  await reviewsRepository.deleteAllReviews(id);
+  return usersRepository.deleteUser(id);
+}
+
 export async function createReview(review) {
   const newReviewId = await reviewsRepository.createReview(review);
   if (!newReviewId) return null;

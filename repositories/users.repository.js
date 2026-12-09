@@ -35,21 +35,11 @@ export async function updateUser(updatedUserData, id) {
   return result.rows[0]?.user_id ?? null;
 }
 export async function deleteUser(id) {
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
-    await client.query(/*sql*/ `DELETE FROM user_favorites WHERE user_fk = $1`, [id]);
-    await client.query(/*sql*/ `DELETE FROM users_read WHERE user_fk = $1`, [id]);
-    await client.query(/*sql*/ `DELETE FROM reviews WHERE user_fk = $1`, [id]);
-    const del = await client.query(/*sql*/ `DELETE FROM users WHERE user_id = $1`, [id]);
-    await client.query("COMMIT");
-    return del.rowCount > 0;
-  } catch (err) {
-    await client.query("ROLLBACK");
-    throw err;
-  } finally {
-    client.release();
+  const del = await pool.query(/*sql*/ `DELETE FROM users WHERE user_id = $1`, [id]);
+  if (del.rowCount > 0) {
+    return true;
   }
+  return false;
 }
 
 export async function updateCurrentlyReading(bookId, userId) {
@@ -70,7 +60,23 @@ INNER JOIN books ON users_read.book_id = books.book_id WHERE users_read.user_id 
     return result.rows;
   }
 }
+export async function removeRead(userId, bookId) {
+  const result = await pool.query(
+    /*sql*/ `DELETE FROM users_read 
+                                          WHERE user_id = $1 AND book_id = $2`,
+    [userId, bookId],
+  );
+  return result.rowCount > 0;
+}
 
+export async function removeAllRead(id) {
+  const result = await pool.query(
+    /*sql*/ `DELETE FROM users_read 
+                                          WHERE user_id = $1`,
+    [id],
+  );
+  return result.rowCount > 0;
+}
 //USERS_FAVORITE
 export async function getUserFavorites(id) {
   const result = await pool.query(
@@ -97,6 +103,14 @@ export async function removeFavorite(userId, bookId) {
     /*sql*/ `DELETE FROM user_favorites 
                                           WHERE user_id = $1 AND book_id = $2`,
     [userId, bookId],
+  );
+  return result.rowCount > 0;
+}
+export async function removeAllFavorites(id) {
+  const result = await pool.query(
+    /*sql*/ `DELETE FROM user_favorites 
+                                          WHERE user_id = $1`,
+    [id],
   );
   return result.rowCount > 0;
 }
