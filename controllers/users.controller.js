@@ -17,8 +17,7 @@ export async function createUser(req, res) {
   const data = req.body;
   const user = CreateUserDto.parse(data);
   const newUser = await usersService.createUser(user);
-  if (!newUser)
-    throw new HTTPError(500, "There was a problem creating your user");
+  if (!newUser) throw new HTTPError(500, "There was a problem creating your user");
   res.status(201).json(newUser);
 }
 
@@ -28,8 +27,7 @@ export async function updateUser(req, res) {
   const changes = UpdateUserDto.parse(data);
 
   const updatedUser = await usersService.updateUser(id, changes);
-  if (!updatedUser)
-    throw new HTTPError(404, "The user you're trying to update doe not exist");
+  if (!updatedUser) throw new HTTPError(404, "The user you're trying to update doe not exist");
 
   res.status(200).json(updatedUser);
 }
@@ -37,8 +35,7 @@ export async function updateUser(req, res) {
 export async function deleteUser(req, res) {
   const id = req.params.id;
   const deleted = await usersRepository.deleteUser(id);
-  if (!deleted)
-    throw new HTTPError(404, "There was a problem deleting the user");
+  if (!deleted) throw new HTTPError(404, "There was a problem deleting the user");
 
   res.sendStatus(204);
 }
@@ -57,14 +54,12 @@ export async function createReview(req, res) {
   const reviewData = CreateReviewDto.parse(data);
   const review = { ...reviewData, user_id: userId };
   const newReview = await usersService.createReview(review);
-  if (!newReview)
-    throw new HTTPError(500, "There was a problem creating the review");
+  if (!newReview) throw new HTTPError(500, "There was a problem creating the review");
   res.status(201).json(newReview);
 }
 
 export async function deleteReview(req, res) {
-  const userId = req.params.userId;
-  const reviewId = req.params.reviewId;
+  const { userId, reviewId } = req.params;
   const deleted = await reviewsRepository.deleteReview(userId, reviewId);
 
   if (!deleted) throw new HTTPError(404, "This review doesn't exist");
@@ -74,21 +69,15 @@ export async function deleteReview(req, res) {
 // FAVORITES
 
 export async function addFavorite(req, res) {
-  const userId = req.params.userId;
-  const bookId = req.params.bookId;
+  const { userId, bookId } = req.params;
   const newFavorite = await usersService.addFavorite(userId, bookId);
 
-  if (!newFavorite)
-    throw new HTTPError(
-      500,
-      "There was a problem adding this book to your favorites",
-    );
+  if (!newFavorite) throw new HTTPError(500, "There was a problem adding this book to your favorites");
   res.status(201).json(newFavorite);
 }
 
 export async function removeFavorite(req, res) {
-  const userId = req.params.userId;
-  const bookId = req.params.bookId;
+  const { userId, bookId } = req.params;
   const deleted = await usersRepository.removeFavorite(userId, bookId);
   if (!deleted) throw new HTTPError(404, "This book doesn't exist");
   res.sendStatus(204);
