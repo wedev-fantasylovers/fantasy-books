@@ -42,11 +42,27 @@ export async function deleteUser(req, res) {
 
   res.sendStatus(204);
 }
+
+
+
+
+// BOOKSHELF *******************************************
+
+
+export async function getBookshelf(req, res) {
+  const id = req.params.id;
+  const bookshelf = await usersService.getBookshelf(id);
+  if (!bookshelf) throw new HTTPError(404, "this bookshelf does not exit");
+  res.status(200).json(bookshelf);
+  
+}
+
+
 export async function updateCurrentlyReading(req, res) {
   const { userId, bookId } = req.params;
-  const updated = await usersRepository.updateCurrentlyReading(bookId, userId);
+  const updated = await usersService.updateCurrentlyReading(bookId, userId);
   if (!updated) throw new HTTPError(404, "This book doesn't exist");
-  res.sendStatus(200).json(updated);
+  res.status(200).json(updated);
 }
 
 //  REVIEWS
