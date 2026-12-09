@@ -4,12 +4,16 @@ import * as reviewsRepository from "../repositories/reviews.repository.js";
 export async function getUser(id) {
   const user = await usersRepository.getUser(id);
   if (!user) return null;
+  return user;
+}
+export async function getUserBookshelf(id) {
+  const user = await usersRepository.getUser(id);
+  if (!user) return null;
   const userFavorites = await usersRepository.getUserFavorites(id);
   const readBooks = await usersRepository.getUsersRead(id);
   const reviews = await reviewsRepository.getUserReview(id);
 
   return {
-    ...user,
     readBooks: (readBooks ?? []).map((book) => ({
       id: book.user_read_id,
       title: book.book,
@@ -29,7 +33,6 @@ export async function getUser(id) {
     })),
   };
 }
-
 export async function createUser(user) {
   const newId = await usersRepository.createUser(user);
   if (!newId) return null;
