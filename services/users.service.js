@@ -1,6 +1,7 @@
 import * as usersRepository from "../repositories/users.repository.js";
 import * as reviewsRepository from "../repositories/reviews.repository.js";
-
+import * as booksRepository from "../repositories/books.repository.js";
+import HTTPError from "../errorhandling/HTTPError.js";
 export async function getUser(id) {
   const user = await usersRepository.getUser(id);
   if (!user) return null;
@@ -63,4 +64,13 @@ export async function addFavorite(userId, bookId) {
   const newFavoriteId = await usersRepository.addFavorite(userId, bookId);
   if (!newFavoriteId) return null;
   return newFavoriteId;
+}
+
+export async function updateCurrentlyReading(bookId, userId) {
+  const findBook = await booksRepository.getBook(bookId);
+  if (!findBook) throw new HTTPError(404, "The book your trying to add does not exist");
+  const updated = await usersRepository.updateCurrentlyReading(bookId, userId);
+  if (!updated) return null;
+  const updatedBook = await booksRepository.getBook(updated);
+  return updatedBook.title;
 }

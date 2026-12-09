@@ -1,10 +1,7 @@
 import { pool } from "../db.js";
 
 export async function getUser(id) {
-  const result = await pool.query(
-    /*sql*/ `SELECT * FROM users WHERE user_id = $1`,
-    [id],
-  );
+  const result = await pool.query(/*sql*/ `SELECT * FROM users WHERE user_id = $1`, [id]);
   if (result.rows.length === 0) {
     return null;
   } else {
@@ -26,7 +23,10 @@ export async function createUser(user) {
 }
 
 export async function updateUser(updatedUserData, id) {
-  const result = await pool.query(/*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`, [updatedUserData.firstname, updatedUserData.lastname, id]);
+  const result = await pool.query(
+    /*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`,
+    [updatedUserData.firstname, updatedUserData.lastname, id],
+  );
 
   return result.rows[0]?.user_id ?? null;
 }
@@ -39,8 +39,12 @@ export async function deleteUser(id) {
 }
 
 export async function updateCurrentlyReading(bookId, userId) {
-  const result = await pool.query(/*sql*/ `UPDATE users SET currently_reading_id = $1 WHERE user_id = $2 RETURNING *`, [bookId, userId]);
-  return result.rows[0]?.currently_reading_id ?? null;
+  const result = await pool.query(
+    /*sql*/ `UPDATE users_bookshelf SET currently_reading_id = $1 WHERE user_id = $2 RETURNING *`,
+    [bookId, userId],
+  );
+
+  return result.rows[0].currently_reading_id;
 }
 
 //USERS_READ
@@ -90,7 +94,10 @@ INNER JOIN books ON user_favorites.book_id = books.book_id WHERE user_favorites.
 // vil vi hellere have book_title (og evt. book_id) frem for user_fk og book_fk i JSON???
 
 export async function addFavorite(userId, bookId) {
-  const result = await pool.query(/*sql*/ `INSERT INTO user_favorites (user_id, book_id) VALUES ($1, $2) RETURNING user_id, book_id`, [userId, bookId]);
+  const result = await pool.query(
+    /*sql*/ `INSERT INTO user_favorites (user_id, book_id) VALUES ($1, $2) RETURNING user_id, book_id`,
+    [userId, bookId],
+  );
   return result.rows[0] ?? null;
 }
 
