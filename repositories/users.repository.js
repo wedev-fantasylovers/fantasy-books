@@ -38,6 +38,18 @@ export async function deleteUser(id) {
   return false;
 }
 
+export async function getCurrentlyReading(id) {
+  const result = await pool.query(
+    /*sql*/ `SELECT currently_reading_id as book_id, books.title as book_title FROM users_bookshelf inner join books on users_bookshelf.currently_reading_id = books.book_id WHERE user_id = $1`,
+    [id],
+  );
+  if (result.rows.length === 0) {
+    return null;
+  } else {
+    return result.rows[0];
+  }
+}
+
 export async function updateCurrentlyReading(bookId, userId) {
   const result = await pool.query(
     /*sql*/ `UPDATE users_bookshelf SET currently_reading_id = $1 WHERE user_id = $2 RETURNING *`,

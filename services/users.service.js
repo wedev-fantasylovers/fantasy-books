@@ -7,14 +7,18 @@ export async function getUser(id) {
   if (!user) return null;
   return user;
 }
-export async function getUserBookshelf(id) {
+export async function getBookshelf(id) {
   const user = await usersRepository.getUser(id);
   if (!user) return null;
+  const currentlyReading = await usersRepository.getCurrentlyReading(id);
   const userFavorites = await usersRepository.getUserFavorites(id);
   const readBooks = await usersRepository.getUsersRead(id);
   const reviews = await reviewsRepository.getUserReview(id);
 
   return {
+ currentlyReading: currentlyReading
+    ? { bookId: currentlyReading.book_id, bookTitle: currentlyReading.book_title }
+    : null,
     readBooks: (readBooks ?? []).map((book) => ({
       id: book.user_read_id,
       title: book.book,
@@ -30,7 +34,7 @@ export async function getUserBookshelf(id) {
       book: review.book,
       description: review.description,
       rating: review.rating,
-      date_created: review.date_created,
+      dateCreated: review.date_created,
     })),
   };
 }
