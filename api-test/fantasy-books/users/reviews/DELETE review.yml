@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: http://localhost:3000/users/5/reviews/33
+  url: http://localhost:3000/users/1/reviews/18
   body:
     type: json
     data: ""
