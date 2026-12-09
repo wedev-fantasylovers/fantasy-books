@@ -24,9 +24,9 @@ export async function createUser(req, res) {
 export async function updateUser(req, res) {
   const id = req.params.id;
   const data = req.body;
-  const changes = UpdateUserDto.parse(data);
+  const updatedUserData = UpdateUserDto.parse(data);
 
-  const updatedUser = await usersService.updateUser(id, changes);
+  const updatedUser = await usersService.updateUser(id, updatedUserData);
   if (!updatedUser) throw new HTTPError(404, "The user you're trying to update doe not exist");
 
   res.status(200).json(updatedUser);

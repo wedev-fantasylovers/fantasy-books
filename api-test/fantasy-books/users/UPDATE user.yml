@@ -6,6 +6,13 @@ info:
 http:
   method: PATCH
   url: http://localhost:3000/users/1
+  body:
+    type: json
+    data: |-
+      {
+        "firstname":"Lisa",
+        "lastname":"Marie"
+      }
   auth: inherit
 
 settings:

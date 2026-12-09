@@ -36,8 +36,8 @@ export async function createUser(user) {
   return getUser(newId);
 }
 
-export async function updateUser(id, changes) {
-  const updateResult = await usersRepository.updateUser(changes, id);
+export async function updateUser(id, updatedUserData) {
+  const updateResult = await usersRepository.updateUser(updatedUserData, id);
   if (!updateResult) return null;
 
   return getUser(id);
