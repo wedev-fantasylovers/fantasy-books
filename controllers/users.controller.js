@@ -34,8 +34,11 @@ export async function updateUser(req, res) {
 
 export async function deleteUser(req, res) {
   const id = req.params.id;
-  const deleted = await usersRepository.deleteUser(id);
-  if (!deleted) throw new HTTPError(404, "There was a problem deleting the user");
+  const findUser = await usersRepository.getUser(id);
+  if (!findUser) throw new HTTPError(404, "The user you´re trying to delete does not exist");
+
+  const deleted = await usersService.deleteUser(id);
+  if (!deleted) throw new HTTPError(500, "There was a problem deleting the user");
 
   res.sendStatus(204);
 }
