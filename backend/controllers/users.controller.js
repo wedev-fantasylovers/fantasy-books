@@ -43,20 +43,14 @@ export async function deleteUser(req, res) {
   res.sendStatus(204);
 }
 
-
-
-
 // BOOKSHELF *******************************************
-
 
 export async function getBookshelf(req, res) {
   const id = req.params.id;
   const bookshelf = await usersService.getBookshelf(id);
   if (!bookshelf) throw new HTTPError(404, "this bookshelf does not exit");
   res.status(200).json(bookshelf);
-  
 }
-
 
 export async function updateCurrentlyReading(req, res) {
   const { userId, bookId } = req.params;
@@ -65,7 +59,7 @@ export async function updateCurrentlyReading(req, res) {
   res.status(200).json(updated);
 }
 
-//  REVIEWS
+//  REVIEWS ************************************
 
 export async function createReview(req, res) {
   const userId = req.params.id;
@@ -85,13 +79,13 @@ export async function deleteReview(req, res) {
   res.sendStatus(204);
 }
 
-// FAVORITES
+// FAVORITES ***************************************
 
 export async function addFavorite(req, res) {
   const { userId, bookId } = req.params;
   const newFavorite = await usersService.addFavorite(userId, bookId);
 
-  if (!newFavorite) throw new HTTPError(500, "There was a problem adding this book to your favorites");
+  if (!newFavorite) throw new HTTPError(404, "This book does not exist");
   res.status(201).json(newFavorite);
 }
 
