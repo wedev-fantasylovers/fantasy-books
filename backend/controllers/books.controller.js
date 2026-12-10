@@ -5,7 +5,7 @@ console.log(HTTPError);
 
 export async function getAllBooks(req, res) {
   const allBooks = await booksService.getAllBooks();
-  res.json(allBooks);
+  res.status(200).json(allBooks);
 }
 export async function getBook(req, res) {
   const id = req.params.id;

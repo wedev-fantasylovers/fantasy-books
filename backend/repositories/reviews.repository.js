@@ -62,3 +62,12 @@ export async function deleteAllReviews(id) {
   const result = await pool.query(/*sql*/ `DELETE FROM reviews WHERE user_id = $1`, [id]);
   return result.rowCount > 0;
 }
+
+export async function getReview(id) {
+  const result = await pool.query(/*sql*/ `SELECT * from reviews WHERE review_id = $1`, [id]);
+  if (result.rows === 0) {
+    return null;
+  } else {
+    return result.rows[0];
+  }
+}

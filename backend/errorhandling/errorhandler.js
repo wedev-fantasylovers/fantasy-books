@@ -1,4 +1,18 @@
+import * as z from "zod";
+
 export default (err, req, res, next) => {
+  if (err instanceof z.ZodError) {
+    return res.status(400).json({
+      message: "Validation failed",
+      error: "Bad Request",
+      statusCode: 400,
+      issues: err.issues.map((issue) => ({
+        field: issue.path.join("."),
+        message: issue.message,
+      })),
+    });
+  }
+
   let statusCode = err.statusCode || 500;
   let error = err.error || "Internal Server Error";
   let message = err.message || "Something went wrong";

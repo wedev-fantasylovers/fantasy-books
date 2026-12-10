@@ -71,8 +71,6 @@ export async function addFavorite(userId, bookId) {
 }
 
 export async function updateCurrentlyReading(bookId, userId) {
-  const findBook = await booksRepository.getBook(bookId);
-  if (!findBook) throw new HTTPError(404, "The book your trying to add does not exist");
   const updated = await usersRepository.updateCurrentlyReading(bookId, userId);
   if (!updated) return null;
   const updatedBook = await booksRepository.getBook(updated);

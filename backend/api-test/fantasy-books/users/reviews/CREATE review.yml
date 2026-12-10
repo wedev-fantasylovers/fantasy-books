@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-         "description": "Not really for me",
+         "description": 10,
           "date_created": "2026-05-03",
           "book_id": 30,
           "rating_id": 1
