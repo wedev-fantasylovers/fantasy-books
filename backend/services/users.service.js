@@ -16,9 +16,7 @@ export async function getBookshelf(id) {
   const reviews = await reviewsRepository.getUserReview(id);
 
   return {
- currentlyReading: currentlyReading
-    ? { bookId: currentlyReading.book_id, bookTitle: currentlyReading.book_title }
-    : null,
+    currentlyReading: currentlyReading ? { bookId: currentlyReading.book_id, bookTitle: currentlyReading.book_title } : null,
     readBooks: (readBooks ?? []).map((book) => ({
       id: book.user_read_id,
       title: book.book,
@@ -67,6 +65,8 @@ export async function createReview(review) {
 export async function addFavorite(userId, bookId) {
   const newFavoriteId = await usersRepository.addFavorite(userId, bookId);
   if (!newFavoriteId) return null;
+  const favorites = await usersRepository.getUserFavorites(userId);
+  if (favorites.length > 10) throw new HTTPError(403, "You can only have 10 books in your bookshelf");
   return newFavoriteId;
 }
 
