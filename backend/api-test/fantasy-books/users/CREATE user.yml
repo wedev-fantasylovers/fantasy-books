@@ -12,7 +12,7 @@ http:
       {
         "username": "lizzardhero",
         "firstname": "Stevo",
-        "lastname": "Orestis",
+        "lastname": 40,
         "user_created": "2013-06-11"
       }
   auth: inherit
