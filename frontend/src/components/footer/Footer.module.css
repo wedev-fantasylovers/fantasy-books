@@ -1,0 +1,18 @@
+.footer {
+  width: 100%;
+  height: fit-content;
+  padding-inline: var(--space-l);
+  padding-block: var(--space-s);
+  display: flex;
+  align-self: end;
+  grid-column: full;
+  border-width: 1px 0;
+  border-style: solid;
+  border-color: var(--mist-25);
+}
+
+@media screen and (width < 760px) {
+  .footer {
+    display: none;
+  }
+}

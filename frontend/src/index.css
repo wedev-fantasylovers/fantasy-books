@@ -145,7 +145,7 @@
     --body-width: calc(100vw - 2 * var(--space-s));
 
     /* Grid layout */
-    --fantasy-grid: [full-start] var(--space-l) [content-start] minmax(0, 90vw) [content-end] var(--space-l) [full-end];
+    --fantasy-grid: [full-start] var(--space-l) [content-start] minmax(0, 100%) [content-end] var(--space-l) [full-end];
   }
 }
 
@@ -156,15 +156,19 @@ html {
 }
 
 body {
-  max-width: 100%;
-  min-height: 90vh;
+  width: 100%;
+  min-height: 100vh;
   background: inherit;
   color: var(--mist-50);
   display: grid;
   grid-template-columns: var(--fantasy-grid);
-  > * {
+
+  > #root {
     display: grid;
     grid-template-columns: subgrid;
+    grid-column: full-start / full-end;
+  }
+  main {
     grid-column: content;
   }
 }
