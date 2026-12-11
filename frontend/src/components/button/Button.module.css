@@ -1,0 +1,20 @@
+.button {
+  --bg: var(--mist-15);
+  --fg: var(--sakura);
+  display: flex;
+  justify-content: center;
+  min-width: 12rem;
+  max-width: fit-content;
+  padding-inline: var(--space-l);
+  padding-block: var(--space-xs);
+  background: var(--bg);
+  color: var(--fg);
+  border: 0.5px solid;
+  border-radius: var(--space-xs);
+  font-size: var(--text-m);
+}
+
+.button.secondary {
+  --bg: var(--berry);
+  --fg: var(--mist-65);
+}
