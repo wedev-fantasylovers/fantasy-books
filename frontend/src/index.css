@@ -186,4 +186,13 @@ h6 {
 }
 
 @layer utilities {
+  .easeShadow {
+    --shadow: #939eba41;
+    transition: box-shadow 250ms ease-in-out;
+
+    &:hover {
+      opacity: 90%;
+      box-shadow: 2px 4px 20px var(--shadow);
+    }
+  }
 }
