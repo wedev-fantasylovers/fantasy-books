@@ -6,7 +6,7 @@
   min-width: 14rem;
   max-width: fit-content;
   padding-inline: var(--space-l);
-  padding-block: var(--space-xs);
+  padding-block: var(--space-xs-s);
   background: var(--bg);
   color: var(--fg);
   border: 0.5px solid;
