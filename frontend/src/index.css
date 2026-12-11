@@ -123,6 +123,12 @@
     --berry: #37152a;
     --sakura: #dba3d6;
 
+    /* Text sizes */
+    --text-xs: 0.563rem;
+    --text-s: 0.625rem;
+    --text-m: 0.75rem;
+    --text-l: 1rem;
+
     /* Spacing */
 
     --space: 1rem;

@@ -11,15 +11,23 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />}>
-          <Route index element={<Home />} />
+        <Route
+          path="/"
+          element={<App />}>
+          <Route
+            index
+            element={<Home />}
+          />
           <Route path="/login" />
           <Route path="/all-books" />
           <Route path="/books/:id" />
           <Route path="/book-shelf" />
           <Route path="/profile" />
         </Route>
-        <Route path="*" element={<NotFoundPage />} />
+        <Route
+          path="*"
+          element={<NotFoundPage />}
+        />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
