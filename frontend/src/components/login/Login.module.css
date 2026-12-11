@@ -1,0 +1,22 @@
+.loginbox {
+  display: grid;
+}
+.imagebox {
+  display: none;
+}
+.formcontainer {
+  display: grid;
+  align-items: center;
+  padding-left: 2rem;
+}
+@media (min-width: 1024px) {
+  .imagebox {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background-color: var(--mist-15);
+  }
+  .loginbox {
+    grid-template-columns: 1fr 1fr;
+  }
+}
