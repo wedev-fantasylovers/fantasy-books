@@ -1,34 +1,42 @@
-import { StrictMode } from "react";
+import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router";
 import NotFoundPage from "./components/not-found-page/NotFoundPage.jsx";
-
 import Home from "./components/home/Home.jsx";
+import Login from "./components/login/Login.jsx";
+
+function Root() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        {isLoggedIn ? (
+          <Route path="/" element={<App />}>
+            <Route index element={<Home />} />
+            <Route path="all-books" />
+            <Route path="books/:id" />
+            <Route path="book-shelf" />
+            <Route path="profile" />
+            <Route path="login" element={<Navigate to="/" replace />} />
+          </Route>
+        ) : (
+          <>
+            <Route path="/login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </>
+        )}
+
+        {isLoggedIn && <Route path="*" element={<NotFoundPage />} />}
+      </Routes>
+    </BrowserRouter>
+  );
+}
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
-      <Routes>
-        <Route
-          path="/"
-          element={<App />}>
-          <Route
-            index
-            element={<Home />}
-          />
-          <Route path="/login" />
-          <Route path="/all-books" />
-          <Route path="/books/:id" />
-          <Route path="/book-shelf" />
-          <Route path="/profile" />
-        </Route>
-        <Route
-          path="*"
-          element={<NotFoundPage />}
-        />
-      </Routes>
-    </BrowserRouter>
+    <Root />
   </StrictMode>,
 );
