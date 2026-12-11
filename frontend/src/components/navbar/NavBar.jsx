@@ -1,12 +1,19 @@
 import { NavLink } from "react-router";
+import styles from "./NavBar.module.css";
 
-export default function Header() {
+export default function NavBar() {
   return (
-    <nav>
-      <ul>
+    <nav className={styles.navbar}>
+      <ul className={styles.navContent}>
         <li>
           <NavLink to="/">
-            <p>Home</p>
+            <div className={styles.home}>
+              <img
+                src="/assets/icons/fantasybooks-logo.svg"
+                alt=""
+              />
+              <p>Home</p>
+            </div>
           </NavLink>
         </li>
         <li>

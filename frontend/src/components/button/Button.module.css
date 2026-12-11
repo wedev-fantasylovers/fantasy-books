@@ -3,7 +3,7 @@
   --fg: var(--sakura);
   display: flex;
   justify-content: center;
-  min-width: 12rem;
+  min-width: 14rem;
   max-width: fit-content;
   padding-inline: var(--space-l);
   padding-block: var(--space-xs);
@@ -11,7 +11,7 @@
   color: var(--fg);
   border: 0.5px solid;
   border-radius: var(--space-xs);
-  font-size: var(--text-m);
+  font-size: var(--text-l);
 }
 
 .button.secondary {
