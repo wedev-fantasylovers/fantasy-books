@@ -1,0 +1,21 @@
+div {
+  width: 100%;
+  input {
+    width: 100%;
+    border-radius: 5px;
+    padding: 5px 10px;
+    border: 0;
+    outline: 0;
+  }
+}
+.dark {
+  border: 1px solid var(--mist-65);
+  background-color: var(--black);
+  color: var(--mist-65);
+}
+
+.light {
+  border: 1px solid var(--black);
+  background-color: var(--mist-65);
+  color: var(--black);
+}
