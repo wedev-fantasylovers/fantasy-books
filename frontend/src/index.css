@@ -1,3 +1,21 @@
+/*  FONTS */
+
+@import url("https://fonts.googleapis.com/css2?family=Cutive&family=Cutive+Mono&display=swap");
+
+.cutive-regular {
+  font-family: "Cutive", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.cutive-mono-regular {
+  font-family: "Cutive Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@layer reset, theme, components, utilities;
+
 @layer reset {
   /* 1. Use a more-intuitive box-sizing model */
   *,
@@ -91,4 +109,71 @@
   #__next {
     isolation: isolate;
   }
+}
+
+@layer theme {
+  :root {
+    /* Colors */
+
+    --black: #0e0e0e;
+    --mist-15: #1e222f;
+    --mist-25: #1e222f;
+    --mist-50: #63749c;
+    --mist-65: #939eba;
+    --berry: #37152a;
+    --sakura: #dba3d6;
+
+    /* Spacing */
+
+    --space: 1rem;
+    --space-xxs: calc(0.25 * var(--space));
+    --space-xs: calc(0.5 * var(--space));
+    --space-xs-s: calc(0.75 * var(--space));
+    --space-s: var(--space);
+    --space-s-m: calc(1.25 * var(--space));
+    --space-m: calc(1.5 * var(--space));
+    --space-m-l: calc(1.75 * var(--space));
+    --space-l: calc(2 * var(--space));
+    --space-xl: calc(2.25 * var(--space));
+    --space-xxl: calc(2.5 * var(--space));
+    --body-width: calc(100vw - 2 * var(--space-s));
+
+    /* Grid layout */
+    --fantasy-grid: [full-start] var(--space-l) [content-start] minmax(0, 90vw) [content-end] var(--space-l) [full-end];
+  }
+}
+
+html {
+  font-family: "Cutive Mono", monospace;
+  background: var(--black);
+  max-width: 100vw;
+}
+
+body {
+  max-width: 100%;
+  min-height: 90vh;
+  background: inherit;
+  color: var(--mist-50);
+  display: grid;
+  grid-template-columns: var(--fantasy-grid);
+  > * {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: content;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Cutive", serif;
+}
+
+@layer components {
+}
+
+@layer utilities {
 }
