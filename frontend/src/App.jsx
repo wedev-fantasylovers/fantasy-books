@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 import { useEffect, useState } from "react";
-import { fetchUser, fetchBooks, fetchBookShelf } from "./apiFacade";
+import { fetchUser, fetchBooks, fetchBookShelf, fetchCategories } from "./apiFacade";
 import "./App.css";
 import Footer from "./components/footer/Footer";
 import NavBar from "./components/navbar/NavBar";
@@ -9,6 +9,7 @@ function App() {
   const [user, setUser] = useState(null);
   const [bookshelf, setBookshelf] = useState(null);
   const [books, setBooks] = useState([]);
+  const [categories, setCategories] = useState([]);
 
   useEffect(() => {
     async function loadData() {
@@ -21,6 +22,9 @@ function App() {
         setUser(await fetchUser(userId));
         setBookshelf(await fetchBookShelf(userId));
       }
+
+      const categories = await fetchCategories();
+      setCategories(categories ?? []);
     }
     loadData();
   }, []);
@@ -30,7 +34,7 @@ function App() {
     <>
       <NavBar />
       <main>
-        <Outlet context={{ user, books, bookshelf }} />
+        <Outlet context={{ user, books, bookshelf, categories }} />
       </main>
       <Footer />
     </>

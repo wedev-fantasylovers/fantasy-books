@@ -1,7 +1,7 @@
 .bookcard {
   display: grid;
   padding: 1rem 0.8rem;
-  border: 1px solid var(--mist-65);
+  border: 0.5px solid var(--mist-50);
   color: var(--mist-65);
   gap: 2rem;
   width: fit-content;
