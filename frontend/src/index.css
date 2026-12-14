@@ -195,4 +195,9 @@ h6 {
       box-shadow: 2px 4px 20px var(--shadow);
     }
   }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
 }

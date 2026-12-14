@@ -1,11 +1,11 @@
 import styles from "./BookCard.module.css";
-export default function BookCard({ book }) {
+export default function BookCard({ title, author }) {
   return (
     <div className={styles.bookcard}>
       <div className={styles.image}></div>
       <div className={styles.textbox}>
-        <h3>The Way of kings</h3>
-        <p>Brandon Sanderson</p>
+        <h3>{title}</h3>
+        <p>{author}</p>
         <p>Button</p>
       </div>
     </div>
