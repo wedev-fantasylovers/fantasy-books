@@ -1,0 +1,25 @@
+.overview {
+  display: flex;
+  justify-content: space-between;
+  * {
+    display: grid;
+    justify-content: center;
+  }
+}
+section {
+  padding-top: 6rem;
+  display: grid;
+  gap: 3rem;
+  h1 {
+    display: grid;
+    justify-content: center;
+  }
+}
+.info {
+  display: grid;
+  gap: 1rem;
+  > div {
+    display: flex;
+    gap: 1rem;
+  }
+}

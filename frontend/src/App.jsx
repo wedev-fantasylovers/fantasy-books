@@ -28,7 +28,7 @@ function App() {
     }
     loadData();
   }, []);
-  console.log(user, books, bookshelf);
+  console.log("user, books, bookshelf", user, books, bookshelf);
 
   return (
     <>
