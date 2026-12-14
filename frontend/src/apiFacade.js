@@ -1,0 +1,35 @@
+export const API_URL = "http://localhost:3000";
+
+export async function fetchUser(id) {
+  const response = await fetch(`${API_URL}/users/${id}`);
+  if (!response.ok) throw new Error("Failed to fetch user");
+  return response.json();
+}
+
+export async function fetchBooks() {
+  try {
+    const response = await fetch(`${API_URL}/books`);
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch books");
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("FETCH ERROR:", error);
+  }
+}
+
+export async function fetchBookShelf(id) {
+  try {
+    const response = await fetch(`${API_URL}/users/${id}/bookshelf`);
+    if (!response.ok) {
+      throw new Error("Failed to fetch bookshelf");
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("FETCH ERROR:", error);
+  }
+}
