@@ -24,8 +24,29 @@ export async function getBook(id) {
   };
 }
 
-export async function getAllBooks() {
-  const books = await booksRepository.getAllBooks();
+export async function getAllBooks(limit, offset, sortBy, sortDir) {
+  const books = await booksRepository.getAllBooks(limit, offset, sortBy, sortDir);
+  const booksWithDetails = [];
+
+  for (const book of books) {
+    booksWithDetails.push(await getBook(book.book_id));
+  }
+
+  return booksWithDetails;
+}
+
+export async function searchBookTitles(searchQuery) {
+  const books = await booksRepository.searchBookTitles(searchQuery);
+  const booksWithDetails = [];
+
+  for (const book of books) {
+    booksWithDetails.push(await getBook(book.book_id));
+  }
+
+  return booksWithDetails;
+}
+export async function searchBookAuthors(searchQuery) {
+  const books = await booksRepository.searchBookAuthors(searchQuery);
   const booksWithDetails = [];
 
   for (const book of books) {
