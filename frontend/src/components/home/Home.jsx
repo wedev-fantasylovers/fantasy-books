@@ -2,16 +2,19 @@ import Button from "../button/Button.jsx";
 import { useOutletContext } from "react-router";
 import CategoryLabel from "../category-label/CategoryLabel.jsx";
 import BookCard from "../book-card/BookCard.jsx";
+import { MoonIcon } from "../icons/MoonIcon.jsx";
+import styles from "./Home.module.css";
+
 export default function Home() {
-  const { user, books, categories } = useOutletContext();
+  const { user, books } = useOutletContext();
   console.log("This is user in the home.jsx", user);
   return (
     <>
-      <h1>Home</h1>
-
-      <div>
-        <h2>Welcome back {user?.firstname}</h2>
+      <div className={styles.heading}>
+        <h1>Welcome back, {user?.firstname}</h1>
+        <MoonIcon />
       </div>
+
       <Button
         text="Button primary"
         color="primary"
@@ -21,14 +24,6 @@ export default function Home() {
         color="secondary"
       />
 
-      {/* <section>
-        {categories?.map((category) => (
-          <CategoryLabel
-            key={category.category_id}
-            name={category.name}
-          />
-        ))}
-      </section> */}
       <section className="grid">
         {books?.map((book) => (
           <BookCard

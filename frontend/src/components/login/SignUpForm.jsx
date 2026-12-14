@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import styles from "./LoginForm.module.css";
 const userSchema = z.object({
-  username: z.string().min(3, "Username must have at least 3 letters"),
+  username: z.string().min(3, "Username must contain at least 3 characters"),
   firstname: z.string(),
   lastname: z.string(),
   user_created: z.iso.date(),
