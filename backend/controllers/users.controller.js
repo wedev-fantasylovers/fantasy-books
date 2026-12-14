@@ -14,6 +14,13 @@ export async function getUser(req, res) {
   res.status(200).json(user);
 }
 
+export async function getUsesrSearch(req, res) {
+  const searchQuery = req.query.search;
+  const user = await usersRepository.getUsesrSearch(searchQuery);
+  if (!user) throw new HTTPError(404, "This user does not exist");
+  res.status(200).json(user);
+}
+
 export async function createUser(req, res) {
   const data = req.body;
   const user = CreateUserDto.parse(data);
