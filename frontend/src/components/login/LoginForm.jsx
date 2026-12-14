@@ -3,14 +3,15 @@ import buttonStyles from "../button/Button.module.css";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import styles from "./LoginForm.module.css";
+
 const userSchema = z.object({
-  username: z.string().min(3, "Username must have at least 3 letters"),
+  username: z.string().min(1, "Please enter a username"),
 });
 export default function LoginForm({ setIsLoggedIn }) {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(userSchema),
@@ -18,24 +19,28 @@ export default function LoginForm({ setIsLoggedIn }) {
       username: "",
     },
   });
-  const onSubmit = async (data) => {
-    console.log(data);
+  const onSubmit = async ({ username }) => {
     try {
-      const response = await fetch(`http://localhost:3000/users/?search=${username}`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-      const userId = await response.json();
-      setIsLoggedIn(true);
-      localStorage.setItem("userId", userId.user_id);
-      if (!response.ok) {
-        throw new Error("Could not log in");
+      const response = await fetch(`http://localhost:3000/users/?search=${username}`);
+      if (response.status === 404) {
+        setError("username", { message: "This username does not exist" });
+        return;
       }
+      if (!response.ok) {
+        throw new Error("Request failed");
+      }
+      const result = await response.json();
+      const user = result.find((u) => u?.username === username);
+
+      if (!user) {
+        setError("username", { message: "This username does not exist" });
+        return;
+      }
+
+      localStorage.setItem("userId", user.user_id);
+      setIsLoggedIn(true);
     } catch (error) {
-      console.error("Error logging in user:", error);
+      setError("username", { message: "Could not log in, please try again" });
     }
   };
   return (

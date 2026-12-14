@@ -5,9 +5,6 @@
   color: var(--mist-65);
   gap: 2rem;
   width: fit-content;
-  h3 {
-    text-transform: uppercase;
-  }
 }
 .image {
   width: 100%;
