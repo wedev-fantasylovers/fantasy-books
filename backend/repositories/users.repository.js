@@ -49,7 +49,13 @@ export async function deleteUser(id) {
 }
 
 export async function getCurrentlyReading(id) {
-  const result = await pool.query(/*sql*/ `SELECT currently_reading_id as book_id, books.title as book_title FROM users_bookshelf inner join books on users_bookshelf.currently_reading_id = books.book_id WHERE user_id = $1`, [id]);
+  const result = await pool.query(
+    /*sql*/ `SELECT currently_reading_id AS book_id, books.title AS book_title, authors.firstname || ' ' || authors.lastname AS author FROM users_bookshelf
+            INNER JOIN books ON users_bookshelf.currently_reading_id = books.book_id 
+            INNER JOIN authors ON books.author_id = authors.author_id
+            WHERE user_id = $1`,
+    [id],
+  );
   if (result.rows.length === 0) {
     return null;
   } else {
@@ -66,8 +72,15 @@ export async function updateCurrentlyReading(bookId, userId) {
 //USERS_READ
 export async function getUsersRead(id) {
   const result = await pool.query(
-    /*sql*/ `SELECT user_id, books.title AS book, finish_date FROM users_read
-INNER JOIN books ON users_read.book_id = books.book_id WHERE users_read.user_id = $1`,
+    /*sql*/ `SELECT users_read.user_id,
+       users_read.book_id,
+       books.title AS book,
+       authors.firstname || ' ' || authors.lastname AS author,
+       users_read.finish_date
+FROM users_read
+INNER JOIN books ON users_read.book_id = books.book_id
+INNER JOIN authors ON books.author_id = authors.author_id
+WHERE users_read.user_id = $1;`,
     [id],
   );
   if (result.rows.length === 0) {
@@ -96,8 +109,10 @@ export async function removeAllRead(id) {
 //USERS_FAVORITE
 export async function getUserFavorites(id) {
   const result = await pool.query(
-    /*sql*/ `SELECT user_id, books.title AS book FROM user_favorites
-INNER JOIN books ON user_favorites.book_id = books.book_id WHERE user_favorites.user_id = $1`,
+    /*sql*/ `SELECT user_favorites.user_id, user_favorites.book_id, books.title AS book,  authors.firstname || ' ' || authors.lastname AS author FROM user_favorites
+            INNER JOIN books ON user_favorites.book_id = books.book_id 
+            INNER JOIN authors ON books.author_id = authors.author_id
+            WHERE user_favorites.user_id = $1`,
     [id],
   );
   if (result.rows.length === 0) {
