@@ -15,23 +15,57 @@ function Root() {
     <BrowserRouter>
       <Routes>
         {isLoggedIn ? (
-          <Route path="/" element={<App />}>
-            <Route index element={<Home />} />
+          <Route
+            path="/"
+            element={<App />}>
+            <Route
+              index
+              element={<Home />}
+            />
             <Route path="all-books" />
             <Route path="books/:id" />
-            <Route path="book-shelf" />
-            <Route path="profile" element={<Profile />} />
-            <Route path="book-shelf" element={<BookShelf />} />
-            <Route path="login" element={<Navigate to="/" replace />} />
+            <Route
+              path="profile"
+              element={<Profile />}
+            />
+            <Route
+              path="book-shelf"
+              element={<BookShelf />}
+            />
+            <Route
+              path="login"
+              element={
+                <Navigate
+                  to="/"
+                  replace
+                />
+              }
+            />
           </Route>
         ) : (
           <>
-            <Route path="/login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
-            <Route path="*" element={<Navigate to="/login" replace />} />
+            <Route
+              path="/login"
+              element={<Login setIsLoggedIn={setIsLoggedIn} />}
+            />
+            <Route
+              path="*"
+              element={
+                <Navigate
+                  to="/login"
+                  replace
+                />
+              }
+            />
           </>
         )}
 
-        {isLoggedIn && <Route path="*" element={<NotFoundPage />} />}
+        {isLoggedIn && (
+          <Route
+            path="*"
+            element={<NotFoundPage />}
+          />
+        )}
       </Routes>
     </BrowserRouter>
   );
