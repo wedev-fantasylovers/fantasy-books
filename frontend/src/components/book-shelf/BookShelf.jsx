@@ -31,7 +31,7 @@ export default function BookShelf() {
         <h3>{bookshelf.currentlyReading ? `I´m currently reading:` : `I´m not reading a book ringt now`}</h3>
         {bookshelf.currentlyReading && (
           <div>
-            <BookCard title={bookshelf.currentlyReading.bookTitle} />
+            <BookCard title={bookshelf.currentlyReading.title} author={bookshelf.currentlyReading.author} />
           </div>
         )}
         {!bookshelf.currentlyReading && (
@@ -45,7 +45,7 @@ export default function BookShelf() {
         {bookshelf.favorites && (
           <div>
             {bookshelf.favorites.map((book) => (
-              <BookCard key={book.title} title={book.title} />
+              <BookCard key={book.title} title={book.title} author={book.author} />
             ))}
           </div>
         )}
@@ -60,7 +60,7 @@ export default function BookShelf() {
         {bookshelf.readBooks && (
           <div>
             {bookshelf.readBooks.map((book) => (
-              <BookCard key={book.title} title={book.title} />
+              <BookCard key={book.title} title={book.title} author={book.author} />
             ))}
           </div>
         )}
