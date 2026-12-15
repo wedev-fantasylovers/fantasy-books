@@ -85,6 +85,8 @@
   h5,
   h6 {
     text-wrap: balance;
+    font-weight: lighter;
+    letter-spacing: 4%;
   }
 
   a {
@@ -120,8 +122,10 @@
     --mist-25: #1e222f;
     --mist-50: #63749c;
     --mist-65: #939eba;
+    --mist-shadow: #939eba41;
     --berry: #37152a;
     --sakura: #dba3d6;
+    --sakura-shadow: rgba(219, 163, 214, 0.249);
 
     /* Text sizes */
     --text-xs: 0.563rem;
@@ -141,7 +145,7 @@
     --space-m-l: calc(1.75 * var(--space));
     --space-l: calc(2 * var(--space));
     --space-xl: calc(2.25 * var(--space));
-    --space-xxl: calc(2.5 * var(--space));
+    --space-xxl: calc(3 * var(--space));
     --body-width: calc(100vw - 2 * var(--space-s));
 
     /* Grid layout */
@@ -169,7 +173,11 @@ body {
     grid-column: full-start / full-end;
   }
   main {
-    grid-column: content;
+    position: relative;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: full;
+    min-height: 90vh;
   }
 }
 
@@ -183,15 +191,54 @@ h6 {
 }
 
 @layer components {
+  .deco-frame {
+    z-index: 1;
+    width: calc(100% - (2 * var(--space-xs)));
+    height: 100px;
+    position: absolute;
+    top: var(--space-xs);
+    left: var(--space-xs);
+    background-image: url(/assets/svg/deco-frame-left.svg), url(/assets/svg/deco-frame-right.svg);
+    background-repeat: no-repeat;
+    background-position:
+      top left,
+      top right;
+    background-size: contain;
+  }
+  label {
+    display: block;
+    padding-bottom: 6px;
+    font-family: "Cutive";
+    font-size: var(--text-s);
+    letter-spacing: 4%;
+  }
 }
 
 @layer utilities {
+  section {
+    grid-column: content;
+    position: relative;
+    padding-block: var(--space-xxl);
+  }
+
+  .heading {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-block-end: var(--space-xs);
+    gap: var(--space-xxs);
+
+    > p {
+      font-size: var(--text-m);
+      opacity: 80%;
+    }
+  }
   .easeShadow {
-    --shadow: #939eba41;
     transition: box-shadow 250ms ease-out;
 
     &:hover {
-      opacity: 90%;
       box-shadow: 2px 4px 20px var(--shadow);
     }
   }

@@ -6,6 +6,7 @@ import { BrowserRouter, Route, Routes, Navigate } from "react-router";
 import NotFoundPage from "./components/not-found-page/NotFoundPage.jsx";
 import Home from "./components/home/Home.jsx";
 import Login from "./components/login/Login.jsx";
+import Profile from "./components/profile/Profile.jsx";
 
 function Root() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => localStorage.getItem("userId") !== null);
@@ -23,7 +24,10 @@ function Root() {
             <Route path="all-books" />
             <Route path="books/:id" />
             <Route path="book-shelf" />
-            <Route path="profile" />
+            <Route
+              path="profile"
+              element={<Profile />}
+            />
             <Route
               path="login"
               element={

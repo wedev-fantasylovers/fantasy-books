@@ -21,7 +21,7 @@ export async function fetchBooks() {
   }
 }
 
-export async function fetchBookShelf(id) {
+export async function fetchBookshelf(id) {
   try {
     const response = await fetch(`${API_URL}/users/${id}/bookshelf`);
     if (!response.ok) {

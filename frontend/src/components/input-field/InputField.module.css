@@ -1,0 +1,27 @@
+/* div {
+  width: 100%;
+} */
+input {
+  width: 100%;
+  border-radius: 5px;
+  padding-inline: var(--space-s);
+  padding-block: var(--space-xs);
+  border: 0;
+  outline: 0;
+}
+
+.dark {
+  border: 1px solid var(--mist-25);
+  background-color: var(--black);
+  color: var(--mist-65);
+
+  &:focus-visible {
+    outline: 0.5px solid var(--mist-50);
+  }
+}
+
+.light {
+  border: 1px solid var(--black);
+  background-color: var(--mist-65);
+  color: var(--black);
+}

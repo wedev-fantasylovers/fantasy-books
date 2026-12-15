@@ -52,34 +52,37 @@ export default function SignUpForm({ setIsLoggedIn }) {
         onSubmit={handleSubmit(onSubmit)}>
         <div>
           {errors.username && <p>{errors.username.message}</p>}
-          <p>Username</p>
+
           <InputField
             type="text"
             variant="dark"
             id="username"
             name="username"
+            label="Username"
             {...register("username")}
           />
         </div>
         <div>
           {errors.firstname && <p>{errors.firstname.message}</p>}
-          <p>First name</p>
+
           <InputField
             type="text"
             variant="dark"
             id="firstname"
             name="firstname"
+            label="First name"
             {...register("firstname")}
           />
         </div>
         <div>
           {errors.lastname && <p>{errors.lastname.message}</p>}
-          <p>Last name</p>
+
           <InputField
             type="text"
             variant="dark"
             id="lastname"
             name="lastname"
+            label="Last name"
             {...register("lastname")}
           />
         </div>

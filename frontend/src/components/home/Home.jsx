@@ -7,31 +7,33 @@ import styles from "./Home.module.css";
 
 export default function Home() {
   const { user, books } = useOutletContext();
-  console.log("This is user in the home.jsx", user);
+
   return (
     <>
-      <div className={styles.heading}>
-        <h1>Welcome back, {user?.firstname}</h1>
-        <MoonIcon />
-      </div>
+      <div className="deco-frame"></div>
+      <section>
+        <div className="heading">
+          <h1>Welcome back, {user?.firstname}</h1>
+        </div>
 
-      <Button
-        text="Button primary"
-        color="primary"
-      />
-      <Button
-        text="Button secondary"
-        color="secondary"
-      />
+        <Button
+          text="Button primary"
+          color="primary"
+        />
+        <Button
+          text="Button secondary"
+          color="secondary"
+        />
 
-      <section className="grid">
-        {books?.map((book) => (
-          <BookCard
-            key={book.book_id}
-            title={book.title}
-            author={book.author}
-          />
-        ))}
+        <div className="grid">
+          {books?.map((book) => (
+            <BookCard
+              key={book.book_id}
+              title={book.title}
+              author={book.author}
+            />
+          ))}
+        </div>
       </section>
     </>
   );
