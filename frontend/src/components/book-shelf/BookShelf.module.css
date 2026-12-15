@@ -6,7 +6,7 @@
     justify-content: center;
   }
 }
-section {
+.bookshelfsection {
   padding-top: 6rem;
   display: grid;
   gap: 3rem;

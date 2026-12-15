@@ -11,7 +11,7 @@ export default function BookShelf() {
   const revewsLength = bookshelf.reviews.length;
 
   return (
-    <section>
+    <section className={styles.bookshelfsection}>
       <h1>{`@${user.username}´s bookshelf`}</h1>
       <div className={styles.overview}>
         <div>
