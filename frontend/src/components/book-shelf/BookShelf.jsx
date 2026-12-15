@@ -1,0 +1,89 @@
+import { useOutletContext } from "react-router";
+import BookCard from "../book-card/BookCard";
+import styles from "./BookShelf.module.css";
+import Button from "../button/Button";
+export default function BookShelf() {
+  const { user, bookshelf } = useOutletContext();
+
+  if (!user || !bookshelf) return <p>Loading...</p>;
+  const readBooksLength = bookshelf.readBooks.length;
+  const wantToReadLength = bookshelf.favorites.length;
+  const revewsLength = bookshelf.reviews.length;
+
+  return (
+    <section>
+      <h1>{`@${user.username}´s bookshelf`}</h1>
+      <div className={styles.overview}>
+        <div>
+          <h2>{wantToReadLength ? wantToReadLength : `0`}</h2>
+          <p>Want to read</p>
+        </div>
+        <div>
+          <h2>{readBooksLength ? readBooksLength : `0`}</h2>
+          <p>Read</p>
+        </div>
+        <div>
+          <h2>{revewsLength ? revewsLength : `0`}</h2>
+          <p>Reviews</p>
+        </div>
+      </div>
+      <div className={styles.info}>
+        <h3>{bookshelf.currentlyReading ? `I´m currently reading:` : `I´m not reading a book ringt now`}</h3>
+        {bookshelf.currentlyReading && (
+          <div>
+            <BookCard title={bookshelf.currentlyReading.bookTitle} />
+          </div>
+        )}
+        {!bookshelf.currentlyReading && (
+          <div>
+            <Button text="Find books" />
+          </div>
+        )}
+      </div>
+      <div className={styles.info}>
+        <h3>{bookshelf.favorites.length > 0 ? `Book´s i want to read:` : `I don´t have any book´s on my want to read list:`}</h3>
+        {bookshelf.favorites && (
+          <div>
+            {bookshelf.favorites.map((book) => (
+              <BookCard key={book.title} title={book.title} />
+            ))}
+          </div>
+        )}
+        {!bookshelf.favorites.length && (
+          <div>
+            <Button text="Find books" />
+          </div>
+        )}
+      </div>
+      <div className={styles.info}>
+        <h3>{bookshelf.readBooks.length > 0 ? `Book´s I´ve read:` : `I have not read any book´s yet:`}</h3>
+        {bookshelf.readBooks && (
+          <div>
+            {bookshelf.readBooks.map((book) => (
+              <BookCard key={book.title} title={book.title} />
+            ))}
+          </div>
+        )}
+        {!bookshelf.readBooks.length && (
+          <div>
+            <Button text="Find books" />
+          </div>
+        )}
+      </div>
+      {bookshelf.reviews.length > 0 && (
+        <div>
+          <h2>My reviews</h2>
+          <div>
+            {bookshelf.reviews.map((review) => (
+              <div key={review.id}>
+                <p>{review.book}</p>
+                <p>{review.rating}</p>
+                <p>{review.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

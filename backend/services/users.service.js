@@ -16,20 +16,23 @@ export async function getBookshelf(id) {
   const reviews = await reviewsRepository.getUserReview(id);
 
   return {
-    currentlyReading: currentlyReading ? { bookId: currentlyReading.book_id, bookTitle: currentlyReading.book_title } : null,
+    currentlyReading: currentlyReading ? { bookId: currentlyReading.book_id, title: currentlyReading.book_title, author: currentlyReading.author } : null,
     readBooks: (readBooks ?? []).map((book) => ({
-      id: book.user_read_id,
+      bookId: book.book_id,
       title: book.book,
+      author: book.author,
     })),
 
     favorites: (userFavorites ?? []).map((book) => ({
-      id: book.user_favorite_id,
+      bookId: book.book_id,
       title: book.book,
+      author: book.author,
     })),
 
     reviews: (reviews ?? []).map((review) => ({
       id: review.review_id,
-      book: review.book,
+      bookTitle: review.title,
+      bookId: review.book_id,
       description: review.description,
       rating: review.rating,
       dateCreated: review.date_created,
