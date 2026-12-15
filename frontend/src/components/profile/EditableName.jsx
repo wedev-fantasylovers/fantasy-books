@@ -7,7 +7,6 @@ import buttonStyles from "../button/Button.module.css";
 
 export default function EditableName({ user, setUser }) {
   const [isEditing, setIsEditing] = useState(false);
-  const [error, setError] = useState(false);
 
   const {
     register,
@@ -43,16 +42,10 @@ export default function EditableName({ user, setUser }) {
   if (!isEditing) {
     return (
       <>
-        <label
-          html
-          for="fullname">
+        <label html for="fullname">
           Full name
         </label>
-        <button
-          className={styles.editableField}
-          type="button"
-          id="fullname"
-          onClick={() => setIsEditing(true)}>
+        <button className={styles.editableField} type="button" id="fullname" onClick={() => setIsEditing(true)}>
           {user.firstname} {user.lastname}
         </button>
       </>
@@ -60,41 +53,21 @@ export default function EditableName({ user, setUser }) {
   }
 
   return (
-    <form
-      className={styles.editForm}
-      onSubmit={handleSubmit(onSubmit)}>
+    <form className={styles.editForm} onSubmit={handleSubmit(onSubmit)}>
       {errors.root && <p>{errors.root.message}</p>}
 
       {errors.firstname && <p>{errors.firstname.message}</p>}
 
-      <InputField
-        autoFocus
-        type="text"
-        variant="dark"
-        id="firstname"
-        label="First name"
-        {...register("firstname", { required: "First name is required" })}
-      />
+      <InputField autoFocus type="text" variant="dark" id="firstname" label="First name" {...register("firstname", { required: "First name is required" })} />
 
       {errors.lastname && <p>{errors.lastname.message}</p>}
 
-      <InputField
-        type="text"
-        variant="dark"
-        label="Last name"
-        {...register("lastname", { required: "Last name is required" })}
-      />
+      <InputField type="text" variant="dark" label="Last name" {...register("lastname", { required: "Last name is required" })} />
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className={`${buttonStyles.button} ${buttonStyles.primary} easeShadow`}>
+      <button type="submit" disabled={isSubmitting} className={`${buttonStyles.button} ${buttonStyles.primary} easeShadow`}>
         Save
       </button>
-      <button
-        type="button"
-        onClick={cancel}
-        className={`${buttonStyles.button} ${buttonStyles.secondary} easeShadow`}>
+      <button type="button" onClick={cancel} className={`${buttonStyles.button} ${buttonStyles.secondary} easeShadow`}>
         Cancel
       </button>
     </form>
