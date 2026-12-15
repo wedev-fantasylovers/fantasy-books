@@ -1,6 +1,7 @@
 import BooksQueryDto from "../dtos/booksQuery.dto.js";
 import HTTPError from "../errorhandling/HTTPError.js";
 import * as booksService from "../services/books.service.js";
+import * as categoryService from "../services/categories.service.js";
 
 export async function getAllBooks(req, res) {
   const { limit, offset, sortBy, sortDir, searchAuthor, searchTitle } = BooksQueryDto.parse(req.query);
@@ -21,4 +22,10 @@ export async function getBook(req, res) {
   const book = await booksService.getBook(id);
   if (!book) throw new HTTPError(404, "This book does not exist");
   res.status(200).json(book);
+}
+export async function getCategoryBooks(req, res) {
+  const id = req.params.id;
+  const books = await categoryService.getCategoryBooks(id);
+  if (!books) throw new HTTPError(404, "This book does not exist");
+  res.status(200).json(books);
 }
