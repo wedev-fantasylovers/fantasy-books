@@ -1,16 +1,11 @@
 import styles from "./InputField.module.css";
 // for å impirtere til andre filer gi den input typen og style fargen:  <InputField type="text" style="light" id="title", name="title" {...register("title")} />
 
-export default function InputField({ type = "text", variant, id, label, ...props }) {
+export default function InputField({ type = "text", variant, id, label, placeholder, ...props }) {
   return (
-    <div>
+    <div className={styles.container}>
       <label htmlFor={id}>{label}</label>
-      <input
-        type={type}
-        id={id}
-        className={styles[variant]}
-        {...props}
-      />
+      <input type={type} id={id} className={styles[variant]} {...props} placeholder={placeholder} />
     </div>
   );
 }
