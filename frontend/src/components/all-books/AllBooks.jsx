@@ -4,6 +4,7 @@ import styles from "./AllBooks.module.css";
 import SearchBook from "./SearchBook";
 import PageNav from "./PageNav";
 import { useState } from "react";
+import CategoryFilter from "./CategoryFilter";
 export default function AllBooks() {
   const { user, books, categories } = useOutletContext();
   if (!user || !books || !categories) return <p>Loading...</p>;
@@ -14,6 +15,7 @@ export default function AllBooks() {
         <h1>{`Find your next edventure @${user.username}`}</h1>
         <p>We have a selection of hundrets of books with everything from thrilling adventure to jaw dropping romance. Have a look!!!</p>
       </div>
+      <CategoryFilter categories={categories} />
       <SearchBook search={search} setSearch={setSearch} />
       <BookList />
       <PageNav search={search} />

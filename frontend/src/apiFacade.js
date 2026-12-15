@@ -57,3 +57,15 @@ export async function searchBooks(term) {
 
   return [...new Map([...byTitle, ...byAuthor].map((book) => [book.book_id, book])).values()];
 }
+export async function fetchCategoryBooks(id) {
+  try {
+    const response = await fetch(`${API_URL}/books/categories/${id}`);
+    if (!response.ok) {
+      throw new Error("Failed to fetch categories");
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("FETCH ERROR:", error);
+  }
+}
