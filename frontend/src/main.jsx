@@ -26,12 +26,28 @@ function Root() {
           </Route>
         ) : (
           <>
-            <Route path="/login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
-            <Route path="*" element={<Navigate to="/login" replace />} />
+            <Route
+              path="/login"
+              element={<Login setIsLoggedIn={setIsLoggedIn} />}
+            />
+            <Route
+              path="*"
+              element={
+                <Navigate
+                  to="/login"
+                  replace
+                />
+              }
+            />
           </>
         )}
 
-        {isLoggedIn && <Route path="*" element={<NotFoundPage />} />}
+        {isLoggedIn && (
+          <Route
+            path="*"
+            element={<NotFoundPage />}
+          />
+        )}
       </Routes>
     </BrowserRouter>
   );
