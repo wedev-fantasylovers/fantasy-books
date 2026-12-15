@@ -1,0 +1,23 @@
+.editForm {
+  input {
+    text-transform: capitalize;
+  }
+}
+
+.editableField {
+  width: 100%;
+  max-width: 20rem;
+  border-radius: 5px;
+  padding-inline: var(--space-s);
+  padding-block: var(--space-xs);
+  border: 1px solid var(--mist-25);
+  background-color: var(--black);
+  color: var(--mist-65);
+  display: flex;
+  align-items: start;
+  text-transform: capitalize;
+
+  &:hover {
+    cursor: text;
+  }
+}

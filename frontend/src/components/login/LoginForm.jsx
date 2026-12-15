@@ -55,6 +55,7 @@ export default function LoginForm({ setIsLoggedIn }) {
             variant="dark"
             id="username"
             name="username"
+            label="Username"
             {...register("username")}
           />
         </div>

@@ -1,0 +1,19 @@
+.userDetails {
+  position: relative;
+  max-width: 60vw;
+  border: 0.5px solid var(--mist-25);
+  border-radius: var(--space-s);
+  padding-block: var(--space-l);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-l);
+
+  > button {
+    min-width: 20rem;
+    max-width: 20rem;
+    overflow: hidden;
+  }
+}
