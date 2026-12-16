@@ -42,6 +42,8 @@ export async function getBookshelf(id) {
 export async function createUser(user) {
   const newId = await usersRepository.createUser(user);
   if (!newId) return null;
+
+  await usersRepository.createBookshelf(newId);
   return getUser(newId);
 }
 

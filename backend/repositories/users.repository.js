@@ -36,7 +36,11 @@ export async function createUser(user) {
 }
 
 export async function updateUser(updatedUserData, id) {
-  const result = await pool.query(/*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`, [updatedUserData.firstname, updatedUserData.lastname, id]);
+  const result = await pool.query(/*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`, [
+    updatedUserData.firstname,
+    updatedUserData.lastname,
+    id,
+  ]);
 
   return result.rows[0]?.user_id ?? null;
 }
@@ -47,6 +51,13 @@ export async function deleteUser(id) {
   }
   return false;
 }
+
+// BOOKSHELF **************************
+ 
+export async function createBookshelf(userId) {
+  await pool.query(/*sql*/ `INSERT INTO users_bookshelf (user_id) VALUES ($1)`, [userId]);
+}
+
 
 export async function getCurrentlyReading(id) {
   const result = await pool.query(
@@ -68,6 +79,8 @@ export async function updateCurrentlyReading(bookId, userId) {
 
   return result.rows[0].currently_reading_id;
 }
+
+
 
 //USERS_READ
 export async function getUsersRead(id) {
