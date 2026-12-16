@@ -36,11 +36,7 @@ export async function createUser(user) {
 }
 
 export async function updateUser(updatedUserData, id) {
-  const result = await pool.query(/*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`, [
-    updatedUserData.firstname,
-    updatedUserData.lastname,
-    id,
-  ]);
+  const result = await pool.query(/*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`, [updatedUserData.firstname, updatedUserData.lastname, id]);
 
   return result.rows[0]?.user_id ?? null;
 }
@@ -102,11 +98,7 @@ WHERE users_read.user_id = $1;`,
 }
 
 export async function addRead(userId, bookId, finishDate) {
-  const result = await pool.query(/*sql*/ `INSERT INTO users_read (user_id, book_id, finish_date) VALUES ($1, $2, $3) RETURNING user_id, book_id`, [
-    userId,
-    bookId,
-    finishDate,
-  ]);
+  const result = await pool.query(/*sql*/ `INSERT INTO users_read (user_id, book_id, finish_date) VALUES ($1, $2, $3) RETURNING user_id, book_id`, [userId, bookId, finishDate]);
   return result.rows[0] ?? null;
 }
 

@@ -70,6 +70,14 @@ export async function createReview(review) {
 }
 
 export async function addFavorite(userId, bookId) {
+  const currentlyBook = await usersRepository.getCurrentlyReading(userId);
+  const readBooks = await usersRepository.getUsersRead(userId);
+  if ((readBooks ?? []).some((book) => book?.book_id === bookId)) {
+    await usersRepository.removeRead(userId, bookId);
+  }
+  if (currentlyBook?.book_id === bookId) {
+    await usersRepository.updateCurrentlyReading(null, userId);
+  }
   const newFavoriteId = await usersRepository.addFavorite(userId, bookId);
   if (!newFavoriteId) return null;
   const favorites = await usersRepository.getUserFavorites(userId);
@@ -78,6 +86,14 @@ export async function addFavorite(userId, bookId) {
 }
 
 export async function updateCurrentlyReading(bookId, userId) {
+  const favoritBooks = await usersRepository.getUserFavorites(userId);
+  const readBooks = await usersRepository.getUsersRead(userId);
+  if ((favoritBooks ?? []).some((book) => book?.book_id === bookId)) {
+    await usersRepository.removeFavorite(userId, bookId);
+  }
+  if ((readBooks ?? []).some((book) => book?.book_id === bookId)) {
+    await usersRepository.removeRead(userId, bookId);
+  }
   const updated = await usersRepository.updateCurrentlyReading(bookId, userId);
   if (!updated) return null;
   const updatedBook = await booksRepository.getBook(updated);
@@ -85,6 +101,14 @@ export async function updateCurrentlyReading(bookId, userId) {
 }
 
 export async function addRead(userId, bookId, finishDate) {
+  const currentlyBook = await usersRepository.getCurrentlyReading(userId);
+  const favoritBooks = await usersRepository.getUserFavorites(userId);
+  if ((favoritBooks ?? []).some((book) => book?.book_id === bookId)) {
+    await usersRepository.removeFavorite(userId, bookId);
+  }
+  if (currentlyBook?.book_id === bookId) {
+    await usersRepository.updateCurrentlyReading(null, userId);
+  }
   const newReadId = await usersRepository.addRead(userId, bookId, finishDate);
   if (!newReadId) return null;
 

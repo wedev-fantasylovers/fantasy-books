@@ -60,7 +60,8 @@ export async function getBookshelf(req, res) {
 }
 
 export async function updateCurrentlyReading(req, res) {
-  const { userId, bookId } = req.params;
+  const bookId = Number(req.params.bookId);
+  const userId = Number(req.params.userId);
   const findUser = await usersService.getUser(userId);
   const findBook = await getBook(bookId);
   if (!findUser) throw new HTTPError(404, "The user does not exist");
@@ -97,7 +98,8 @@ export async function deleteReview(req, res) {
 // FAVORITES ***************************************
 
 export async function addFavorite(req, res) {
-  const { userId, bookId } = req.params;
+  const bookId = Number(req.params.bookId);
+  const userId = Number(req.params.userId);
   const findUser = await usersService.getUser(userId);
   const findBook = await getBook(bookId);
   if (!findUser) throw new HTTPError(404, "The user does not exist");
@@ -109,7 +111,8 @@ export async function addFavorite(req, res) {
 }
 
 export async function removeFavorite(req, res) {
-  const { userId, bookId } = req.params;
+  const bookId = Number(req.params.bookId);
+  const userId = Number(req.params.userId);
   const findUser = await usersService.getUser(userId);
   const findBook = await getBook(bookId);
   if (!findUser) throw new HTTPError(404, "The user does not exist");
@@ -122,7 +125,8 @@ export async function removeFavorite(req, res) {
 // READ ********************************
 
 export async function addRead(req, res) {
-  const { userId, bookId } = req.params;
+  const bookId = Number(req.params.bookId);
+  const userId = Number(req.params.userId);
   const finishDate = req.body.finish_date;
   const findUser = await usersService.getUser(userId);
   const findBook = await getBook(bookId);
@@ -135,7 +139,8 @@ export async function addRead(req, res) {
 }
 
 export async function removeRead(req, res) {
-  const { userId, bookId } = req.params;
+  const bookId = Number(req.params.bookId);
+  const userId = Number(req.params.userId);
   const findUser = await usersService.getUser(userId);
   const findBook = await getBook(bookId);
   if (!findUser) throw new HTTPError(404, "The user does not exist");
