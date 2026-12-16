@@ -53,11 +53,10 @@ export async function deleteUser(id) {
 }
 
 // BOOKSHELF **************************
- 
+
 export async function createBookshelf(userId) {
   await pool.query(/*sql*/ `INSERT INTO users_bookshelf (user_id) VALUES ($1)`, [userId]);
 }
-
 
 export async function getCurrentlyReading(id) {
   const result = await pool.query(
@@ -80,9 +79,8 @@ export async function updateCurrentlyReading(bookId, userId) {
   return result.rows[0].currently_reading_id;
 }
 
-
-
 //USERS_READ
+
 export async function getUsersRead(id) {
   const result = await pool.query(
     /*sql*/ `SELECT users_read.user_id,
@@ -102,6 +100,16 @@ WHERE users_read.user_id = $1;`,
     return result.rows;
   }
 }
+
+export async function addRead(userId, bookId, finishDate) {
+  const result = await pool.query(/*sql*/ `INSERT INTO users_read (user_id, book_id, finish_date) VALUES ($1, $2, $3) RETURNING user_id, book_id`, [
+    userId,
+    bookId,
+    finishDate,
+  ]);
+  return result.rows[0] ?? null;
+}
+
 export async function removeRead(userId, bookId) {
   const result = await pool.query(
     /*sql*/ `DELETE FROM users_read 

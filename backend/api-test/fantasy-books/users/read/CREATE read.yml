@@ -1,0 +1,19 @@
+info:
+  name: "CREATE read "
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:3000/users/1/read/1
+  body:
+    type: json
+    data: ' { "finish_date": "2011-05-11" }'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

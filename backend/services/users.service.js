@@ -61,6 +61,8 @@ export async function deleteUser(id) {
   return usersRepository.deleteUser(id);
 }
 
+// BOOKSHELF *********************
+
 export async function createReview(review) {
   const newReviewId = await reviewsRepository.createReview(review);
   if (!newReviewId) return null;
@@ -80,4 +82,11 @@ export async function updateCurrentlyReading(bookId, userId) {
   if (!updated) return null;
   const updatedBook = await booksRepository.getBook(updated);
   return updatedBook.title;
+}
+
+export async function addRead(userId, bookId, finishDate) {
+  const newReadId = await usersRepository.addRead(userId, bookId, finishDate);
+  if (!newReadId) return null;
+
+  return newReadId;
 }
