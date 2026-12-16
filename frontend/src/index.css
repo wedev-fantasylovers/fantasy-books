@@ -104,6 +104,13 @@
     line-height: 140%;
   }
 
+  details > summary {
+    list-style: none; /* Chrome, Edge, Firefox */
+  }
+  details > summary::-webkit-details-marker {
+    display: none; /* Safari */
+  }
+
   /*
   10. Create a root stacking context
 */
@@ -128,10 +135,20 @@
     --sakura-shadow: rgba(219, 163, 214, 0.249);
 
     /* Text sizes */
-    --text-xs: 0.563rem;
-    --text-s: 0.625rem;
-    --text-m: 0.75rem;
-    --text-l: 1rem;
+    /* --text-xs: 0.563rem; */
+    --text-xs: 0.625rem;
+    /* --text-s: 0.625rem; */
+    --text-s: 0.75rem;
+    /* --text-m: 0.75rem; */
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+
+    @media screen and (width >720px) {
+      --text-xs: 0.75rem;
+      --text-s: 1rem;
+      --text-m: 1.25rem;
+      --text-l: 1.8rem;
+    }
 
     /* Spacing */
 
@@ -190,6 +207,25 @@ h6 {
   font-family: "Cutive", serif;
 }
 
+h1 {
+  font-size: var(--text-l);
+}
+
+h2 {
+  font-size: var(--text-m);
+}
+
+h3 {
+  font-size: var(--text-s);
+}
+
+h4 {
+  font-size: var(--text-xs);
+}
+
+p {
+  font-size: var(--text-s);
+}
 @layer components {
   .deco-frame {
     z-index: 1;
@@ -204,12 +240,13 @@ h6 {
       top left,
       top right;
     background-size: contain;
+    pointer-events: none;
   }
   label {
     display: block;
     padding-bottom: 6px;
     font-family: "Cutive";
-    font-size: var(--text-s);
+    font-size: var(--text-xs);
     letter-spacing: 4%;
   }
 }
@@ -231,7 +268,7 @@ h6 {
     gap: var(--space-xxs);
 
     > p {
-      font-size: var(--text-m);
+      font-size: var(--text-s);
       opacity: 80%;
     }
   }
