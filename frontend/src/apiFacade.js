@@ -71,6 +71,7 @@ export async function searchBooks(term) {
 
   return [...new Map([...byTitle, ...byAuthor].map((book) => [book.book_id, book])).values()];
 }
+
 export async function fetchCategoryBooks(id) {
   try {
     const response = await fetch(`${API_URL}/books/categories/${id}`);
@@ -81,5 +82,58 @@ export async function fetchCategoryBooks(id) {
     return data;
   } catch (error) {
     console.error("FETCH ERROR:", error);
+  }
+}
+
+export async function fetchCurrentlyReading(userId, bookId) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/currently-reading/${bookId}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const bookTitle = await response.json();
+    if (!response.ok) {
+      throw new Error("Could not add book");
+    }
+    return bookTitle;
+  } catch (error) {
+    console.error("Error adding book:", error);
+  }
+}
+export async function fetchWantToRead(userId, bookId) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/favorites/${bookId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const bookTitle = await response.json();
+    if (!response.ok) {
+      throw new Error("Could not add book");
+    }
+    return bookTitle;
+  } catch (error) {
+    console.error("Error adding book:", error);
+  }
+}
+
+export async function fetchRead(userId, bookId) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/read/${bookId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const bookTitle = await response.json();
+    if (!response.ok) {
+      throw new Error("Could not add book");
+    }
+    return bookTitle;
+  } catch (error) {
+    console.error("Error adding book:", error);
   }
 }

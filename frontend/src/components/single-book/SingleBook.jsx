@@ -8,10 +8,12 @@ import Rating from "../rating/Rating";
 import Accordion from "../accordion/Accordion";
 import Review from "../review/Review";
 import styles from "./SingleBook.module.css";
+import BookshelfAdd from "./BookshelfAdd";
 
 export default function SingleBook() {
   const { id } = useParams();
   const [singleBook, setSingleBook] = useState(null);
+  const [addBook, setAddBook] = useState(false);
 
   useEffect(() => {
     async function loadBook() {
@@ -27,62 +29,58 @@ export default function SingleBook() {
   const reviews = singleBook.reviews ?? [];
   const averageRating = reviews.length ? reviews.reduce((sum, review) => sum + Number(review.rating), 0) / reviews.length : 0;
   const reviewsAmount = reviews.length;
-
   return (
     <section>
       <BoxContainer>
-        <div className={`heading ${styles.heading}`}>
-          <h1>{singleBook.title}</h1>
+        {addBook && <BookshelfAdd setAddBook={setAddBook} id={id} />}
+        {!addBook && (
+          <>
+            <div className={`heading ${styles.heading}`}>
+              <h1>{singleBook.title}</h1>
 
-          <Link to={`?searchAuthor=${singleBook.author}`}>
-            <p className={styles.authorName}>{singleBook.author}</p>
-          </Link>
-        </div>
-        <div className={styles.bookContent}>
-          <div>
-            <img
-              className={styles.bookImage}
-              src={singleBook.image}
-              alt={`${singleBook.title} image`}
-            />
-          </div>
+              <Link to={`?searchAuthor=${singleBook.author}`}>
+                <p className={styles.authorName}>{singleBook.author}</p>
+              </Link>
+            </div>
+            <div className={styles.bookContent}>
+              <div>
+                <img className={styles.bookImage} src={singleBook.image} alt={`${singleBook.title} image`} />
+              </div>
 
-          <div className={styles.bookDetails}>
-            <Rating
-              score={averageRating}
-              reviewsAmount={reviewsAmount}
-            />
-            <div className={styles.bookDescription}>
-              <h2>Description</h2>
-              <p>{singleBook.description}</p>
-            </div>
-            <Button
-              color="secondary"
-              text="Add to bookshelf"
-            />
-            {singleBook.series && <h4>Series: {singleBook.series}</h4>}
+              <div className={styles.bookDetails}>
+                <Rating score={averageRating} reviewsAmount={reviewsAmount} />
+                <div className={styles.bookDescription}>
+                  <h2>Description</h2>
+                  <p>{singleBook.description}</p>
+                </div>
+                <button
+                  onClick={() => {
+                    setAddBook(true);
+                    console.log(addBook);
+                  }}
+                  className={styles.button}
+                >
+                  Add to bookshelf
+                </button>
 
-            <div className={styles.bookCategories}>
-              {singleBook.categories.map((category) => (
-                <CategoryLabel
-                  key={category.id}
-                  name={category.name}
-                />
-              ))}
+                {singleBook.series && <h4>Series: {singleBook.series}</h4>}
+
+                <div className={styles.bookCategories}>
+                  {singleBook.categories.map((category) => (
+                    <CategoryLabel key={category.id} name={category.name} />
+                  ))}
+                </div>
+                <div className={styles.reviews}>
+                  <Accordion title="Reviews">
+                    {singleBook.reviews.map((review) => (
+                      <Review user={review.user} description={review.description} dateCreated={review.date_created} />
+                    ))}
+                  </Accordion>
+                </div>
+              </div>
             </div>
-            <div className={styles.reviews}>
-              <Accordion title="Reviews">
-                {singleBook.reviews.map((review) => (
-                  <Review
-                    user={review.user}
-                    description={review.description}
-                    dateCreated={review.date_created}
-                  />
-                ))}
-              </Accordion>
-            </div>
-          </div>
-        </div>
+          </>
+        )}
       </BoxContainer>
     </section>
   );
