@@ -1,0 +1,17 @@
+.button {
+  text-align: start;
+  color: var(--sakura);
+  cursor: pointer;
+}
+.container {
+  display: grid;
+  padding: 1rem 0;
+  gap: 0.2rem;
+  overflow: scroll;
+  height: 6rem;
+}
+.category {
+  display: grid;
+  padding: 1rem 2rem;
+  border: 0.5px solid var(--sakura);
+}

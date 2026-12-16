@@ -6,7 +6,7 @@ export async function fetchUser(id) {
   return response.json();
 }
 
-export async function fetchBooks(limit = 12, offset = 0) {
+export async function fetchBooks(limit = 15, offset = 0) {
   try {
     const response = await fetch(`${API_URL}/books/?offset=${offset}&limit=${limit}`);
 

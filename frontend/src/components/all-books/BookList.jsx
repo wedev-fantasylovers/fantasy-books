@@ -8,7 +8,7 @@ export default function BookList() {
   return (
     <div className={styles.list}>
       {books?.map((book) => (
-        <BookCard key={book.book_id} title={book.title} author={book.author} />
+        <BookCard key={book.book_id} title={book.title} author={book.author} buttonPath={`/books/${book.book_id}`} />
       ))}
     </div>
   );
