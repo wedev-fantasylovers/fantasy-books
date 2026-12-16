@@ -1,0 +1,5 @@
+.reviewContent {
+  h2 {
+    font-size: var(--text-xs);
+  }
+}

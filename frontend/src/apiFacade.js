@@ -21,6 +21,20 @@ export async function fetchBooks(limit = 12, offset = 0) {
   }
 }
 
+export async function fetchSingleBook(id) {
+  try {
+    const response = await fetch(`${API_URL}/books/${id}`);
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch single book");
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("FETCH ERROR:", error);
+  }
+}
+
 export async function fetchBookshelf(id) {
   try {
     const response = await fetch(`${API_URL}/users/${id}/bookshelf`);

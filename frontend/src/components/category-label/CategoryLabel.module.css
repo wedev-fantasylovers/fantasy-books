@@ -1,14 +1,18 @@
 .container {
   display: flex;
   gap: 0.4rem;
+  flex: 0 0 auto;
+
   .category {
+    width: 100%;
     padding: 0.2px 2rem;
     border-radius: 2rem;
     border: 1px solid var(--sakura);
     background-color: var(--black);
     color: var(--sakura);
+
     p {
-      font-size: var(--text-m);
+      font-size: var(--text-xs);
     }
   }
 }

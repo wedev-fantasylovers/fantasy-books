@@ -1,0 +1,7 @@
+.accordion {
+  background-color: #37152a49;
+  border: 1px solid var(--mist-15);
+  border-radius: 1rem;
+  padding-inline: var(--space-m);
+  padding-block: var(--space-m);
+}

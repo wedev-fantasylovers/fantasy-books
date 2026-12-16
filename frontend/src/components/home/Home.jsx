@@ -31,6 +31,7 @@ export default function Home() {
               key={book.book_id}
               title={book.title}
               author={book.author}
+              buttonPath={`/books/${book.book_id}`}
             />
           ))}
         </div>

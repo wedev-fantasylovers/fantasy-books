@@ -9,6 +9,7 @@ import Login from "./components/login/Login.jsx";
 import Profile from "./components/profile/Profile.jsx";
 import BookShelf from "./components/book-shelf/BookShelf.jsx";
 import AllBooks from "./components/all-books/AllBooks.jsx";
+import SingleBook from "./components/single-book/SingleBook.jsx";
 
 function Root() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => localStorage.getItem("userId") !== null);
@@ -19,7 +20,7 @@ function Root() {
           <Route path="/" element={<App />}>
             <Route index element={<Home />} />
             <Route path="all-books" element={<AllBooks />} />
-            <Route path="books/:id" />
+            <Route path="books/:id" element={<SingleBook />} />
             <Route path="profile" element={<Profile />} />
             <Route path="book-shelf" element={<BookShelf />} />
             <Route path="login" element={<Navigate to="/" replace />} />

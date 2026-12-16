@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 import { useEffect, useState } from "react";
-import { fetchUser, fetchBooks, fetchBookshelf, fetchCategories } from "./apiFacade";
+import { fetchUser, fetchBooks, fetchSingleBook, fetchBookshelf, fetchCategories } from "./apiFacade";
 import "./App.css";
 import Footer from "./components/footer/Footer";
 import NavBar from "./components/navbar/NavBar";
