@@ -118,3 +118,29 @@ export async function removeFavorite(req, res) {
   if (!deleted) throw new HTTPError(500, "There was an unexpected server error when trying to remove this book");
   res.sendStatus(204);
 }
+
+// READ ********************************
+
+export async function addRead(req, res) {
+  const { userId, bookId } = req.params;
+  const finishDate = req.body.finish_date;
+  const findUser = await usersService.getUser(userId);
+  const findBook = await getBook(bookId);
+  if (!findUser) throw new HTTPError(404, "The user does not exist");
+  if (!findBook) throw new HTTPError(404, "The book yore trying to add does not exist");
+
+  const newRead = await usersService.addRead(userId, bookId, finishDate);
+  if (!newRead) throw new HTTPError(500, "There was an unexpected server error when trying to add this book");
+  res.status(201).json(newRead);
+}
+
+export async function removeRead(req, res) {
+  const { userId, bookId } = req.params;
+  const findUser = await usersService.getUser(userId);
+  const findBook = await getBook(bookId);
+  if (!findUser) throw new HTTPError(404, "The user does not exist");
+  if (!findBook) throw new HTTPError(404, "The book yore trying to add does not exist");
+  const deleted = await usersRepository.removeRead(userId, bookId);
+  if (!deleted) throw new HTTPError(500, "There was an unexpected server error when trying to remove this book");
+  res.sendStatus(204);
+}

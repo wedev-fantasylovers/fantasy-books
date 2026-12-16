@@ -42,6 +42,8 @@ export async function getBookshelf(id) {
 export async function createUser(user) {
   const newId = await usersRepository.createUser(user);
   if (!newId) return null;
+
+  await usersRepository.createBookshelf(newId);
   return getUser(newId);
 }
 
@@ -58,6 +60,8 @@ export async function deleteUser(id) {
   await reviewsRepository.deleteAllReviews(id);
   return usersRepository.deleteUser(id);
 }
+
+// BOOKSHELF *********************
 
 export async function createReview(review) {
   const newReviewId = await reviewsRepository.createReview(review);
@@ -78,4 +82,11 @@ export async function updateCurrentlyReading(bookId, userId) {
   if (!updated) return null;
   const updatedBook = await booksRepository.getBook(updated);
   return updatedBook.title;
+}
+
+export async function addRead(userId, bookId, finishDate) {
+  const newReadId = await usersRepository.addRead(userId, bookId, finishDate);
+  if (!newReadId) return null;
+
+  return newReadId;
 }
