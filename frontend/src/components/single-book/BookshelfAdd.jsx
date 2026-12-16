@@ -1,20 +1,24 @@
-import styles from "./SingleBook.module.css";
+import { useRef, useState, useEffect } from "react";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useOutletContext } from "react-router";
-import { fetchCurrentlyReading, fetchRead, fetchWantToRead } from "../../apiFacade";
+import { fetchBookshelf, fetchCurrentlyReading, fetchRead, fetchWantToRead } from "../../apiFacade";
+import InputField from "../input-field/InputField";
+import styles from "./SingleBook.module.css";
 
 const bookSchema = z.object({
   bookshelf: z.enum(["currently_reading", "want_to_read", "read"], {
-    error: "Choose a bookshelf",
+    error: "Please select a bookshelf",
   }),
 });
 
-export default function BookshelfAdd({ setAddBook, id }) {
+export default function BookshelfAdd({ setAddedBook, id }) {
   const { user } = useOutletContext();
-
   const userId = user?.user_id;
+
+  const [succes, setSucces] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -29,57 +33,94 @@ export default function BookshelfAdd({ setAddBook, id }) {
       if (data.bookshelf === "currently_reading") {
         try {
           const currentlyReading = await fetchCurrentlyReading(userId, id);
-          if (!currentlyReading) setError("bookshelf", { message: "Could not add book to currently reading" });
+          if (!currentlyReading) {
+            setError("bookshelf", { message: "Could not add book to Currently Reading." });
+            return;
+          }
         } catch (error) {
-          setError("bookshelf", { message: "Could not add book to currently reading" });
+          setError("bookshelf", { message: "Could not add book to currently Reading." });
         }
       } else if (data.bookshelf === "want_to_read") {
         try {
           const wantToRead = await fetchWantToRead(userId, id);
-          if (!wantToRead) setError("bookshelf", { message: "Could not add book to currently reading" });
+          if (!wantToRead) {
+            setError("bookshelf", { message: "Could not add book to Want To Read." });
+            return;
+          }
         } catch (error) {
-          setError("bookshelf", { message: "Could not add book to want to read" });
+          setError("bookshelf", { message: "Could not add book to want to Read." });
         }
       } else if (data.bookshelf === "read") {
         try {
           const read = await fetchRead(userId, id);
-          if (!read) setError("bookshelf", { message: "Could not add book to currently reading" });
+          if (!read) {
+            setError("bookshelf", { message: "Failed to mark book as Read." });
+            return;
+          }
         } catch (error) {
-          setError("bookshelf", { message: "Could not add book to read" });
+          setError("bookshelf", { message: "Failed to mark book as Read." });
         }
       }
+      setSucces(true);
+      setAddedBook(false);
+      fetchBookshelf();
     } catch (error) {
-      setError("bookshelf", { message: "Could not update bookshelf" });
+      setError("bookshelf", { message: "Could not update Bookshelf." });
+      return;
     }
   };
+
   return (
     <>
       <h1>Add book to bookshelf</h1>
-      <form className={styles.shelffrom} onSubmit={handleSubmit(onSubmit)}>
+      <form
+        className={styles.shelffrom}
+        onSubmit={handleSubmit(onSubmit)}>
+        <fieldset>
+          <div className={styles.radio}>
+            <InputField
+              label="Currently reading"
+              type="radio"
+              id="currently_reading"
+              name="bookshelf"
+              value="currently_reading"
+              {...register("bookshelf")}
+            />
+          </div>
+          <div className={styles.radio}>
+            <InputField
+              label="Want to read"
+              type="radio"
+              id="want_to_read"
+              name="bookshelf"
+              value="want_to_read"
+              {...register("bookshelf")}
+            />
+          </div>
+          <div className={styles.radio}>
+            <InputField
+              label="Finished"
+              type="radio"
+              id="read"
+              name="bookshelf"
+              value="read"
+              {...register("bookshelf")}
+            />
+          </div>
+        </fieldset>
         {errors.bookshelf && <p>{errors.bookshelf.message}</p>}
-        {!errors.bookshelf && <p>Add the book to one of your shelfs</p>}
-        <div className={styles.radio}>
-          <input type="radio" name="bookshelf" id="currently_reading" value="currently_reading" {...register("bookshelf")} />
-          <label htmlFor="currently_reading">Currently reading</label>
-        </div>
-        <div className={styles.radio}>
-          <input type="radio" name="bookshelf" id="want_to_read" value="want_to_read" {...register("bookshelf")} />
-          <label htmlFor="want_to_read">Want to read</label>
-        </div>
-        <div className={styles.radio}>
-          <input type="radio" name="bookshelf" id="read" value="read" {...register("bookshelf")} />
-          <label htmlFor="read">Read</label>
-        </div>
-        <button type="submit" className={styles.button}>
+        {succes && <p role="status">Book added to your bookshelf.</p>}
+        <button
+          type="submit"
+          className={styles.button}>
           Add to bookshelf
         </button>
       </form>
       <button
         onClick={() => {
-          setAddBook(false);
+          setAddedBook(false);
         }}
-        className={styles.button}
-      >
+        className={styles.button}>
         Back
       </button>
     </>

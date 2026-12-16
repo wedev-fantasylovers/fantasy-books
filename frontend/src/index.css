@@ -123,16 +123,20 @@
 @layer theme {
   :root {
     /* Colors */
-
     --black: #0e0e0e;
     --mist-15: #1e222f;
-    --mist-25: #1e222f;
+    --mist-25: #333b4c;
     --mist-50: #63749c;
     --mist-65: #939eba;
     --mist-shadow: #939eba41;
     --berry: #37152a;
+    --berry-shadow: #37152a48;
     --sakura: #dba3d6;
     --sakura-shadow: rgba(219, 163, 214, 0.249);
+
+    /* Decoration */
+
+    --boxShadow: 2px 4px 20px var(--shadow);
 
     /* Text sizes */
     /* --text-xs: 0.563rem; */
@@ -242,13 +246,17 @@ p {
     background-size: contain;
     pointer-events: none;
   }
-  label {
+  label:has(+ input[type="text"]),
+  label:has(+ button) {
     display: block;
     padding-bottom: 6px;
+    margin-inline-start: 3px;
     font-family: "Cutive";
     font-size: var(--text-xs);
     letter-spacing: 4%;
   }
+
+ 
 }
 
 @layer utilities {
