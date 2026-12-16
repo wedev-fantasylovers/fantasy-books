@@ -1,19 +1,20 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router";
 import { fetchSingleBook } from "../../apiFacade";
+
 import BoxContainer from "../ui/BoxContainer";
 import CategoryLabel from "../category-label/CategoryLabel";
 import Button from "../button/Button";
 import Rating from "../rating/Rating";
 import Accordion from "../accordion/Accordion";
 import Review from "../review/Review";
-import styles from "./SingleBook.module.css";
 import BookshelfAdd from "./BookshelfAdd";
+import styles from "./SingleBook.module.css";
 
 export default function SingleBook() {
   const { id } = useParams();
   const [singleBook, setSingleBook] = useState(null);
-  const [addBook, setAddBook] = useState(false);
+  const [addedBook, setAddedBook] = useState(false);
 
   useEffect(() => {
     async function loadBook() {
@@ -32,8 +33,13 @@ export default function SingleBook() {
   return (
     <section>
       <BoxContainer>
-        {addBook && <BookshelfAdd setAddBook={setAddBook} id={id} />}
-        {!addBook && (
+        {addedBook && (
+          <BookshelfAdd
+            setAddedBook={setAddedBook}
+            id={id}
+          />
+        )}
+        {!addedBook && (
           <>
             <div className={`heading ${styles.heading}`}>
               <h1>{singleBook.title}</h1>
@@ -44,22 +50,28 @@ export default function SingleBook() {
             </div>
             <div className={styles.bookContent}>
               <div>
-                <img className={styles.bookImage} src={singleBook.image} alt={`${singleBook.title} image`} />
+                <img
+                  className={styles.bookImage}
+                  src={singleBook.image}
+                  alt={`${singleBook.title} image`}
+                />
               </div>
 
               <div className={styles.bookDetails}>
-                <Rating score={averageRating} reviewsAmount={reviewsAmount} />
+                <Rating
+                  score={averageRating}
+                  reviewsAmount={reviewsAmount}
+                />
                 <div className={styles.bookDescription}>
                   <h2>Description</h2>
                   <p>{singleBook.description}</p>
                 </div>
                 <button
                   onClick={() => {
-                    setAddBook(true);
-                    console.log(addBook);
+                    setAddedBook(true);
+                    console.log(addedBook);
                   }}
-                  className={styles.button}
-                >
+                  className={styles.button}>
                   Add to bookshelf
                 </button>
 
@@ -67,13 +79,21 @@ export default function SingleBook() {
 
                 <div className={styles.bookCategories}>
                   {singleBook.categories.map((category) => (
-                    <CategoryLabel key={category.id} name={category.name} />
+                    <CategoryLabel
+                      key={category.id}
+                      name={category.name}
+                    />
                   ))}
                 </div>
                 <div className={styles.reviews}>
                   <Accordion title="Reviews">
                     {singleBook.reviews.map((review) => (
-                      <Review user={review.user} description={review.description} dateCreated={review.date_created} />
+                      <Review
+                        key={review.id}
+                        user={review.user}
+                        description={review.description}
+                        dateCreated={review.date_created}
+                      />
                     ))}
                   </Accordion>
                 </div>
