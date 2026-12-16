@@ -1,13 +1,12 @@
 import styles from "./CategoryLabel.module.css";
 
-export default function CategoryLabel({ name }) {
+export default function CategoryLabel({ name, checked, onChange }) {
   return (
-    <div
-    
-      className={styles.container}>
+    <label className={styles.container}>
+      <input type="checkbox" checked={checked} onChange={onChange} />
       <div className={styles.category}>
         <p>{name}</p>
       </div>
-    </div>
+    </label>
   );
 }

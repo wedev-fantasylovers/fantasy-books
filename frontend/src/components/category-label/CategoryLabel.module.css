@@ -8,11 +8,21 @@
     padding: 0.2px 2rem;
     border-radius: 2rem;
     border: 1px solid var(--sakura);
-    background-color: var(--black5);
+    background-color: var(--black);
     color: var(--sakura);
 
     p {
       font-size: var(--text-xs);
     }
   }
+}
+.container input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.container input:checked + .category {
+  background-color: var(--sakura);
+  color: var(--black);
 }

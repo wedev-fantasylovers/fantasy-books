@@ -35,7 +35,7 @@ function App() {
       <NavBar />
 
       <main>
-        <Outlet context={{ user, setUser, books, bookshelf, categories }} />
+        <Outlet context={{ user, setUser, books, bookshelf, categories, setBooks }} />
       </main>
       <Footer />
     </>
