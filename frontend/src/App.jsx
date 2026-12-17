@@ -5,7 +5,7 @@ import "./App.css";
 import Footer from "./components/footer/Footer";
 import NavBar from "./components/navbar/NavBar";
 
-function App() {
+function App({ setIsLoggedIn }) {
   const [user, setUser] = useState(null);
   const [bookshelf, setBookshelf] = useState(null);
   const [books, setBooks] = useState([]);
@@ -31,10 +31,10 @@ function App() {
 
   return (
     <>
-      <NavBar />
+      <NavBar setIsLoggedIn={setIsLoggedIn} />
 
       <main>
-        <Outlet context={{ user, setUser, books, bookshelf, categories, setBooks, setBookshelf }} />
+        <Outlet context={{ user, setUser, books, bookshelf, categories, setBooks, setBookshelf, setIsLoggedIn }} />
       </main>
       <Footer />
     </>

@@ -1,6 +1,6 @@
 .userDetails {
   position: relative;
-  max-width: 60vw;
+  max-width: max(60vw, 30rem);
   border: 0.5px solid var(--mist-25);
   border-radius: var(--space-s);
   padding-block: var(--space-l);
@@ -11,7 +11,7 @@
   align-items: center;
   gap: var(--space-l);
 
-  > button {
+  > .button {
     min-width: 20rem;
     max-width: 20rem;
     overflow: hidden;

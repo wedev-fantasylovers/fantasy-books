@@ -17,7 +17,7 @@ function Root() {
     <BrowserRouter>
       <Routes>
         {isLoggedIn ? (
-          <Route path="/" element={<App />}>
+          <Route path="/" element={<App setIsLoggedIn={setIsLoggedIn} />}>
             <Route index element={<Home />} />
             <Route path="all-books" element={<AllBooks />} />
             <Route path="books/:id" element={<SingleBook />} />
