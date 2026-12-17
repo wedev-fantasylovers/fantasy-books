@@ -22,7 +22,7 @@ const nameSchema = z.object({
     .regex(/^[\p{L}\s'-]+$/u, "Your name must only contain alphabetic characters."),
 });
 
-export default function EditableName({ user, setUser }) {
+export default function EditableName({ user, setUser, onEditingChange }) {
   const [isEditing, setIsEditing] = useState(false);
 
   const {
@@ -47,6 +47,7 @@ export default function EditableName({ user, setUser }) {
 
       setUser({ ...user, ...data });
       setIsEditing(false);
+      onEditingChange(false);
     } catch (error) {
       setError("root", { message: "Could not save, please try again." });
     }
@@ -56,6 +57,7 @@ export default function EditableName({ user, setUser }) {
   const cancel = () => {
     reset({ firstname: user.firstname, lastname: user.lastname });
     setIsEditing(false);
+    onEditingChange(false);
   };
 
   if (!isEditing) {
@@ -68,7 +70,10 @@ export default function EditableName({ user, setUser }) {
               className={styles.editableField}
               type="button"
               id="fullname"
-              onClick={() => setIsEditing(true)}>
+              onClick={() => {
+                setIsEditing(true);
+                onEditingChange(true);
+              }}>
               {user.firstname} {user.lastname}
             </button>
           </div>
