@@ -1,0 +1,14 @@
+.navBack {
+  color: var(--mist-50);
+  display: flex;
+  flex-wrap: nowrap;
+  width: fit-content;
+  grid-column: content;
+  position: absolute;
+  top: var(--space-l);
+  z-index: 8;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
