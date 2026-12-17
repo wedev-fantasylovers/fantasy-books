@@ -3,6 +3,7 @@ import buttonStyles from "../button/Button.module.css";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { searchUser } from "../../apiFacade";
 
 const userSchema = z.object({
   username: z.string().min(1, "Please enter a username"),
@@ -21,7 +22,7 @@ export default function LoginForm({ setIsLoggedIn }) {
   });
   const onSubmit = async ({ username }) => {
     try {
-      const response = await fetch(`http://localhost:3000/users/?search=${username}`);
+      const response = await searchUser(username);
       if (response.status === 404) {
         setError("username", { message: "This username does not exist" });
         return;
@@ -49,20 +50,10 @@ export default function LoginForm({ setIsLoggedIn }) {
       <form onSubmit={handleSubmit(onSubmit)}>
         <div>
           {errors.username && <p>{errors.username.message}</p>}
-          <p>Username</p>
-          <InputField
-            type="text"
-            variant="dark"
-            id="username"
-            name="username"
-            label="Username"
-            {...register("username")}
-          />
+          <InputField type="text" variant="dark" id="username" name="username" label="Username" {...register("username")} />
         </div>
 
-        <button
-          type="submit"
-          className={buttonStyles.button}>
+        <button type="submit" className={buttonStyles.button}>
           Enter
         </button>
       </form>

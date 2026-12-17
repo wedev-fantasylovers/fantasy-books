@@ -3,7 +3,8 @@ import buttonStyles from "../button/Button.module.css";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import styles from "./LoginForm.module.css";
+import { createUser } from "../../apiFacade";
+
 const userSchema = z.object({
   username: z.string().min(3, "Username must contain at least 3 characters"),
   firstname: z.string(),
@@ -26,19 +27,9 @@ export default function SignUpForm({ setIsLoggedIn }) {
   });
   const onSubmit = async (data) => {
     try {
-      const response = await fetch("http://localhost:3000/users", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-      const newUserId = await response.json();
+      const newUser = await createUser(data);
       setIsLoggedIn(true);
-      localStorage.setItem("userId", newUserId.user_id);
-      if (!response.ok) {
-        throw new Error("Could not create user");
-      }
+      localStorage.setItem("userId", newUser.user_id);
     } catch (error) {
       console.error("Error creating user:", error);
     }
@@ -59,7 +50,6 @@ export default function SignUpForm({ setIsLoggedIn }) {
         </div>
         <div>
           {errors.lastname && <p>{errors.lastname.message}</p>}
-
           <InputField type="text" variant="dark" id="lastname" name="lastname" label="Last name" {...register("lastname")} />
         </div>
         <button type="submit" className={buttonStyles.button}>

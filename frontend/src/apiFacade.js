@@ -6,6 +6,30 @@ export async function fetchUser(id) {
   return response.json();
 }
 
+export async function createUser(data) {
+  try {
+    const response = await fetch(`${API_URL}/users`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+    const newUser = await response.json();
+    return newUser;
+  } catch (error) {
+    console.error("FETCH ERROR:", error);
+  }
+}
+
+export async function searchUser(username) {
+  try {
+    const response = await fetch(`${API_URL}/users/?search=${username}`);
+    return response;
+  } catch (error) {
+    console.error("FETCH ERROR:", error);
+  }
+}
 export async function fetchBooks(limit = 15, offset = 0) {
   try {
     const response = await fetch(`${API_URL}/books/?offset=${offset}&limit=${limit}`);
