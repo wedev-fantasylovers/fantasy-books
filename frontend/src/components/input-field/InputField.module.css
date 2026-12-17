@@ -13,7 +13,6 @@ input[type="text"] {
   border-radius: 5px;
   padding-inline: var(--space-s);
   padding-block: var(--space-xs);
-  border: 0;
   outline: 0;
 }
 
