@@ -60,14 +60,19 @@ export async function getBookshelf(req, res) {
 }
 
 export async function updateCurrentlyReading(req, res) {
-  const bookId = Number(req.params.bookId);
+  const bookId = req.params.bookId === "null" ? null : Number(req.params.bookId);
   const userId = Number(req.params.userId);
+
   const findUser = await usersService.getUser(userId);
-  const findBook = await getBook(bookId);
   if (!findUser) throw new HTTPError(404, "The user does not exist");
-  if (!findBook) throw new HTTPError(404, "The book yore trying to add does not exist");
+
+  if (bookId !== null) {
+    const findBook = await getBook(bookId);
+    if (!findBook) throw new HTTPError(404, "The book you're trying to add does not exist");
+  }
+
   const updated = await usersService.updateCurrentlyReading(bookId, userId);
-  if (!updated) throw new HTTPError(500, "There was an unexpected server error while changing you´re currently reading book");
+  if (!updated) throw new HTTPError(500, "Could not update currently reading");
   res.status(200).json(updated);
 }
 

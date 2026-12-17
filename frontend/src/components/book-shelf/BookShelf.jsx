@@ -1,10 +1,12 @@
 import { useOutletContext } from "react-router";
 import BookCard from "../book-card/BookCard";
 import styles from "./BookShelf.module.css";
-import Button from "../button/Button";
+import NavButton from "../button/NavButton";
+import { fetchBookshelf, removeCurrentlyReading, removeRead, removeWantToRead } from "../../apiFacade";
+import { useState } from "react";
 export default function BookShelf() {
-  const { user, bookshelf } = useOutletContext();
-
+  const { user, bookshelf, setBookshelf } = useOutletContext();
+  const [errorMessage, setErrorMessage] = useState("");
   if (!user || !bookshelf) return <p>Loading...</p>;
   const readBooksLength = bookshelf.readBooks.length;
   const wantToReadLength = bookshelf.favorites.length;
@@ -13,6 +15,7 @@ export default function BookShelf() {
   return (
     <section className={styles.bookshelfsection}>
       <h1>{`@${user.username}´s bookshelf`}</h1>
+      <p>{errorMessage}</p>
       <div className={styles.overview}>
         <div>
           <h2>{wantToReadLength ? wantToReadLength : `0`}</h2>
@@ -30,43 +33,85 @@ export default function BookShelf() {
       <div className={styles.info}>
         <h3>{bookshelf.currentlyReading ? `I´m currently reading:` : `I´m not reading a book ringt now`}</h3>
         {bookshelf.currentlyReading && (
-          <div>
-            <BookCard title={bookshelf.currentlyReading.title} author={bookshelf.currentlyReading.author} />
+          <div className={styles.scrollcontainer}>
+            <BookCard
+              bookshelf={true}
+              title={bookshelf.currentlyReading.title}
+              author={bookshelf.currentlyReading.author}
+              buttonPath={`/books/${bookshelf.currentlyReading.bookId}`}
+              onClick={async () => {
+                const remove = await removeCurrentlyReading(user.user_id);
+                setErrorMessage("");
+                if (!remove) {
+                  setErrorMessage("Could not remove book from bookshelf");
+                }
+                setBookshelf(await fetchBookshelf(user.user_id));
+              }}
+            />
           </div>
         )}
         {!bookshelf.currentlyReading && (
           <div>
-            <Button text="Find books" />
+            <NavButton text="Find books" path="/all-books" />
           </div>
         )}
       </div>
       <div className={styles.info}>
         <h3>{bookshelf.favorites.length > 0 ? `Book´s i want to read:` : `I don´t have any book´s on my want to read list:`}</h3>
+
         {bookshelf.favorites && (
-          <div>
+          <div className={styles.scrollcontainer}>
             {bookshelf.favorites.map((book) => (
-              <BookCard key={book.title} title={book.title} author={book.author} />
+              <BookCard
+                bookshelf={true}
+                key={book.bookId}
+                title={book.title}
+                author={book.author}
+                buttonPath={`/books/${book.bookId}`}
+                onClick={async () => {
+                  const remove = await removeWantToRead(user.user_id, book.bookId);
+                  setErrorMessage("");
+                  if (!remove) {
+                    setErrorMessage("Could not remove book from bookshelf");
+                  }
+                  setBookshelf(await fetchBookshelf(user.user_id));
+                }}
+              />
             ))}
           </div>
         )}
         {!bookshelf.favorites.length && (
           <div>
-            <Button text="Find books" />
+            <NavButton text="Find books" path="/all-books" />
           </div>
         )}
       </div>
       <div className={styles.info}>
         <h3>{bookshelf.readBooks.length > 0 ? `Book´s I´ve read:` : `I have not read any book´s yet:`}</h3>
         {bookshelf.readBooks && (
-          <div>
+          <div className={styles.scrollcontainer}>
             {bookshelf.readBooks.map((book) => (
-              <BookCard key={book.title} title={book.title} author={book.author} />
+              <BookCard
+                bookshelf={true}
+                key={book.bookId}
+                title={book.title}
+                author={book.author}
+                buttonPath={`/books/${book.bookId}`}
+                onClick={async () => {
+                  setErrorMessage("");
+                  const remove = await removeRead(user.user_id, book.bookId);
+                  if (!remove) {
+                    setErrorMessage("Could not remove book from bookshelf");
+                  }
+                  setBookshelf(await fetchBookshelf(user.user_id));
+                }}
+              />
             ))}
           </div>
         )}
         {!bookshelf.readBooks.length && (
           <div>
-            <Button text="Find books" />
+            <NavButton text="Find books" path="/all-books" />
           </div>
         )}
       </div>

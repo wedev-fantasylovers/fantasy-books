@@ -183,3 +183,46 @@ export async function createReview(userId, data) {
     console.error("Error adding review:", error);
   }
 }
+
+//
+
+export async function removeCurrentlyReading(userId) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/currently-reading/null`, {
+      method: "PATCH",
+    });
+    return response.ok;
+  } catch (error) {
+    console.error("Error removing book:", error);
+    return false;
+  }
+}
+
+export async function removeWantToRead(userId, bookId) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/favorites/${bookId}`, {
+      method: "DELETE",
+    });
+    if (!response.ok) {
+      throw new Error(`Could not remove book from read (${response.status})`);
+    }
+    return true;
+  } catch (error) {
+    console.error("Error removing book:", error);
+    return false;
+  }
+}
+export async function removeRead(userId, bookId) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/read/${bookId}`, {
+      method: "DELETE",
+    });
+    if (!response.ok) {
+      throw new Error(`Could not remove book from read (${response.status})`);
+    }
+    return true;
+  } catch (error) {
+    console.error("Error removing book:", error);
+    return false;
+  }
+}

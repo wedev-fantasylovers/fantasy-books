@@ -86,6 +86,10 @@ export async function addFavorite(userId, bookId) {
 }
 
 export async function updateCurrentlyReading(bookId, userId) {
+  if (bookId === null) {
+    const removedFor = await usersRepository.removeCurrentlyReading(userId);
+    return removedFor ? true : null;
+  }
   const favoritBooks = await usersRepository.getUserFavorites(userId);
   const readBooks = await usersRepository.getUsersRead(userId);
   if ((favoritBooks ?? []).some((book) => book?.book_id === bookId)) {
@@ -94,6 +98,7 @@ export async function updateCurrentlyReading(bookId, userId) {
   if ((readBooks ?? []).some((book) => book?.book_id === bookId)) {
     await usersRepository.removeRead(userId, bookId);
   }
+
   const updated = await usersRepository.updateCurrentlyReading(bookId, userId);
   if (!updated) return null;
   const updatedBook = await booksRepository.getBook(updated);
