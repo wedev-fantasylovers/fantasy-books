@@ -74,7 +74,10 @@ export async function updateCurrentlyReading(bookId, userId) {
 
   return result.rows[0].currently_reading_id;
 }
-
+export async function removeCurrentlyReading(userId) {
+  const result = await pool.query(/*sql*/ `UPDATE users_bookshelf SET currently_reading_id = NULL WHERE user_id = $1`, [userId]);
+  return result.rowCount > 0;
+}
 //USERS_READ
 
 export async function getUsersRead(id) {
