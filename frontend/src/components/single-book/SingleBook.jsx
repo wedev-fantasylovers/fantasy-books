@@ -4,7 +4,7 @@ import { fetchSingleBook } from "../../apiFacade";
 
 import BoxContainer from "../ui/BoxContainer";
 import CategoryLabel from "../category-label/CategoryLabel";
-import Button from "../button/Button";
+import CtaButton from "../button/CtaButton";
 import Rating from "../rating/Rating";
 import Accordion from "../accordion/Accordion";
 import Review from "../review/Review";
@@ -33,12 +33,7 @@ export default function SingleBook() {
   return (
     <section>
       <BoxContainer>
-        {addedBook && (
-          <BookshelfAdd
-            setAddedBook={setAddedBook}
-            id={id}
-          />
-        )}
+        {addedBook && <BookshelfAdd setAddedBook={setAddedBook} id={id} title={singleBook.title} />}
         {!addedBook && (
           <>
             <div className={`heading ${styles.heading}`}>
@@ -50,50 +45,35 @@ export default function SingleBook() {
             </div>
             <div className={styles.bookContent}>
               <div>
-                <img
-                  className={styles.bookImage}
-                  src={singleBook.image}
-                  alt={`${singleBook.title} image`}
-                />
+                <img className={styles.bookImage} src={singleBook.image} alt={`${singleBook.title} image`} />
               </div>
 
               <div className={styles.bookDetails}>
-                <Rating
-                  score={averageRating}
-                  reviewsAmount={reviewsAmount}
-                />
+                <Rating score={averageRating} reviewsAmount={reviewsAmount} />
                 <div className={styles.bookDescription}>
                   <h2>Description</h2>
                   <p>{singleBook.description}</p>
                 </div>
-                <button
+                <CtaButton
                   onClick={() => {
                     setAddedBook(true);
                     console.log(addedBook);
                   }}
-                  className={styles.button}>
-                  Add to bookshelf
-                </button>
+                  className={styles.button}
+                  text=" Add to bookshelf"
+                />
 
                 {singleBook.series && <h4>Series: {singleBook.series}</h4>}
 
                 <div className={styles.bookCategories}>
                   {singleBook.categories.map((category) => (
-                    <CategoryLabel
-                      key={category.id}
-                      name={category.name}
-                    />
+                    <CategoryLabel key={category.id} name={category.name} />
                   ))}
                 </div>
                 <div className={styles.reviews}>
                   <Accordion title="Reviews">
                     {singleBook.reviews.map((review) => (
-                      <Review
-                        key={review.id}
-                        user={review.user}
-                        description={review.description}
-                        dateCreated={review.date_created}
-                      />
+                      <Review key={review.id} user={review.user} description={review.description} dateCreated={review.date_created} />
                     ))}
                   </Accordion>
                 </div>

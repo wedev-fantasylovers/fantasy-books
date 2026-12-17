@@ -28,14 +28,13 @@ function App() {
     }
     loadData();
   }, []);
-  console.log("user, books, bookshelf", user, books, bookshelf);
 
   return (
     <>
       <NavBar />
 
       <main>
-        <Outlet context={{ user, setUser, books, bookshelf, categories, setBooks }} />
+        <Outlet context={{ user, setUser, books, bookshelf, categories, setBooks, setBookshelf }} />
       </main>
       <Footer />
     </>

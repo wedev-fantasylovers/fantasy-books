@@ -121,12 +121,15 @@ export async function fetchWantToRead(userId, bookId) {
 }
 
 export async function fetchRead(userId, bookId) {
+  const currentDate = new Date().toISOString().slice(0, 10);
+  const data = { finish_date: currentDate };
   try {
     const response = await fetch(`${API_URL}/users/${userId}/read/${bookId}`, {
-      method: "PUT",
+      method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
+      body: JSON.stringify(data),
     });
     const bookTitle = await response.json();
     if (!response.ok) {
@@ -135,5 +138,24 @@ export async function fetchRead(userId, bookId) {
     return bookTitle;
   } catch (error) {
     console.error("Error adding book:", error);
+  }
+}
+
+export async function createReview(userId, data) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/reviews`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+    const succes = await response.json();
+    if (!response.ok) {
+      throw new Error("Could not add review");
+    }
+    return succes;
+  } catch (error) {
+    console.error("Error adding review:", error);
   }
 }

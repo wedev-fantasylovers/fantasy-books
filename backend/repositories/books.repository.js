@@ -1,6 +1,6 @@
 import { pool } from "../db.js";
 
-export async function getAllBooks(limit = "12", offset = "0", sortBy = "author", sortDir = "ASC") {
+export async function getAllBooks(limit = "50", offset = "0", sortBy = "author", sortDir = "ASC") {
   const result = await pool.query(
     /*sql*/
     `SELECT book_id, title,
