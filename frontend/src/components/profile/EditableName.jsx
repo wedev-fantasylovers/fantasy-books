@@ -6,19 +6,20 @@ import { API_URL } from "../../apiFacade";
 import InputField from "../input-field/InputField.jsx";
 import styles from "./EditableName.module.css";
 import buttonStyles from "../button/Button.module.css";
+import { ErrorIcon } from "../icons/ErrorIcon.jsx";
 
 const nameSchema = z.object({
   firstname: z
     .string()
     .trim()
     .min(1, "Please enter a first name")
-    .regex(/^[\p{L}\s'-]+$/u, "Your name must only contain alphabetic characters"),
-  isread: z.boolean(),
+    .regex(/^[\p{L}\s'-]+$/u, "Your name must only contain alphabetic characters."),
+
   lastname: z
     .string()
     .trim()
     .min(1, "Please enter a last name")
-    .regex(/^[\p{L}\s'-]+$/u, "Your name must only contain alphabetic characters"),
+    .regex(/^[\p{L}\s'-]+$/u, "Your name must only contain alphabetic characters."),
 });
 
 export default function EditableName({ user, setUser }) {
@@ -42,12 +43,12 @@ export default function EditableName({ user, setUser }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!response.ok) throw new Error("Update failed");
+      if (!response.ok) throw new Error("Update failed.");
 
       setUser({ ...user, ...data });
       setIsEditing(false);
     } catch (error) {
-      setError("root", { message: "Could not save, please try again" });
+      setError("root", { message: "Could not save, please try again." });
     }
     // Spørg Peter om "root"
   };
@@ -60,18 +61,18 @@ export default function EditableName({ user, setUser }) {
   if (!isEditing) {
     return (
       <>
-        <label
-          html
-          For="fullname">
-          Full name
-        </label>
-        <button
-          className={styles.editableField}
-          type="button"
-          id="fullname"
-          onClick={() => setIsEditing(true)}>
-          {user.firstname} {user.lastname}
-        </button>
+        <fieldset>
+          <div>
+            <label htmlFor="fullname">Full name</label>
+            <button
+              className={styles.editableField}
+              type="button"
+              id="fullname"
+              onClick={() => setIsEditing(true)}>
+              {user.firstname} {user.lastname}
+            </button>
+          </div>
+        </fieldset>
       </>
     );
   }
@@ -80,27 +81,47 @@ export default function EditableName({ user, setUser }) {
     <form
       className={styles.editForm}
       onSubmit={handleSubmit(onSubmit)}>
-      {errors.root && <p>{errors.root.message}</p>}
+      <fieldset className={styles.nameFieldset}>
+        <InputField
+          autoFocus
+          type="text"
+          variant="dark"
+          id="firstname"
+          label="First name"
+          {...register("firstname")}
+        />
 
-      {errors.firstname && <p>{errors.firstname.message}</p>}
+        <InputField
+          type="text"
+          variant="dark"
+          id="lastname"
+          label="Last name"
+          {...register("lastname")}
+        />
+      </fieldset>
 
-      <InputField
-        autoFocus
-        type="text"
-        variant="dark"
-        id="firstname"
-        label="First name"
-        {...register("firstname")}
-      />
+      {errors.root && (
+        <div className={styles.errorMsg}>
+          {" "}
+          <ErrorIcon /> <p>{errors.root.message}</p>{" "}
+        </div>
+      )}
 
-      {errors.lastname && <p>{errors.lastname.message}</p>}
+      {errors.firstname && (
+        <div className={styles.errorMsg}>
+          {" "}
+          <ErrorIcon />
+          <p>{errors.firstname.message}</p>{" "}
+        </div>
+      )}
 
-      <InputField
-        type="text"
-        variant="dark"
-        label="Last name"
-        {...register("lastname")}
-      />
+      {errors.lastname && (
+        <div className={styles.errorMsg}>
+          {" "}
+          <ErrorIcon />
+          <p>{errors.lastname.message}</p>{" "}
+        </div>
+      )}
 
       <button
         type="submit"
