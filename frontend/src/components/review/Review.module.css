@@ -1,5 +1,26 @@
 .reviewContent {
+  display: grid;
+  padding: 1rem;
+  border: 1px solid var(--sakura-shadow);
+  gap: 1rem;
+  color: var(--sakura);
+
   h2 {
     font-size: var(--text-xs);
+  }
+}
+.details {
+  display: flex;
+  gap: 1rem;
+  > :first-child {
+    aspect-ratio: 1 / 1;
+    height: 100%;
+    border: 2px solid var(--sakura-shadow);
+    padding: 1rem;
+    border-radius: 50%;
+  }
+  > :last-child {
+    display: grid;
+    gap: 0.5rem;
   }
 }

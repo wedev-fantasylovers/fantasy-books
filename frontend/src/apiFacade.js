@@ -226,3 +226,18 @@ export async function removeRead(userId, bookId) {
     return false;
   }
 }
+
+export async function deleteReview(userId, reviewId) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/reviews/${reviewId}`, {
+      method: "DELETE",
+    });
+    if (!response.ok) {
+      throw new Error(`Could not delete review (${response.status})`);
+    }
+    return true;
+  } catch (error) {
+    console.error("Error deleting review:", error);
+    return false;
+  }
+}
