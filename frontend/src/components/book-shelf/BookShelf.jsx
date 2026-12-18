@@ -37,10 +37,11 @@ export default function BookShelf() {
           <div className={styles.scrollcontainer}>
             <BookCard
               bookshelf={true}
+              shelfType="wantToRead"
               title={bookshelf.currentlyReading.title}
               author={bookshelf.currentlyReading.author}
               buttonPath={`/books/${bookshelf.currentlyReading.bookId}`}
-              onClick={async () => {
+              onRemove={async () => {
                 const remove = await removeCurrentlyReading(user.user_id);
                 setErrorMessage("");
                 if (!remove) {
@@ -53,7 +54,10 @@ export default function BookShelf() {
         )}
         {!bookshelf.currentlyReading && (
           <div>
-            <NavButton text="Find books" path="/all-books" />
+            <NavButton
+              text="Find books"
+              path="/all-books"
+            />
           </div>
         )}
       </div>
@@ -65,11 +69,12 @@ export default function BookShelf() {
             {bookshelf.favorites.map((book) => (
               <BookCard
                 bookshelf={true}
+                shelfType="wantToRead"
                 key={book.bookId}
                 title={book.title}
                 author={book.author}
                 buttonPath={`/books/${book.bookId}`}
-                onClick={async () => {
+                onRemove={async () => {
                   const remove = await removeWantToRead(user.user_id, book.bookId);
                   setErrorMessage("");
                   if (!remove) {
@@ -83,7 +88,10 @@ export default function BookShelf() {
         )}
         {!bookshelf.favorites.length && (
           <div>
-            <NavButton text="Find books" path="/all-books" />
+            <NavButton
+              text="Find books"
+              path="/all-books"
+            />
           </div>
         )}
       </div>
@@ -94,11 +102,12 @@ export default function BookShelf() {
             {bookshelf.readBooks.map((book) => (
               <BookCard
                 bookshelf={true}
+                shelfType="read"
                 key={book.bookId}
                 title={book.title}
                 author={book.author}
                 buttonPath={`/books/${book.bookId}`}
-                onClick={async () => {
+                onRemove={async () => {
                   setErrorMessage("");
                   const remove = await removeRead(user.user_id, book.bookId);
                   if (!remove) {
@@ -112,7 +121,10 @@ export default function BookShelf() {
         )}
         {!bookshelf.readBooks.length && (
           <div>
-            <NavButton text="Find books" path="/all-books" />
+            <NavButton
+              text="Find books"
+              path="/all-books"
+            />
           </div>
         )}
       </div>

@@ -1,0 +1,64 @@
+[popover] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90vw, 32rem);
+  max-height: 85vh;
+  overflow: auto;
+
+  opacity: 0;
+
+  background: var(--black);
+  color: var(--mist-50);
+  border: 0.5px solid var(--mist-25);
+  transition: 0.6s;
+  transition-property: opacity, display, overlay;
+  border-radius: var(--space-s);
+  padding-block: var(--space-xl);
+
+  &:popover-open {
+    opacity: 1;
+
+
+    @starting-style {
+      opacity: 0;
+    
+    }
+  }
+
+  p {
+    padding-inline: var(--space-s);
+    text-align: center;
+  }
+}
+
+[popover]::backdrop {
+  backdrop-filter: blur(4px);
+  background-color: rgb(0 0 0 / 20%);
+}
+
+.box {
+  position: relative;
+  max-width: min(60rem, 90vw);
+  height: 100%;
+  min-height: 10rem;
+  border: 0.5px solid var(--mist-25);
+
+  margin-inline: auto;
+}
+
+.boxContent {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  gap: var(--space-l);
+  padding-inline: calc(2 * var(--space-s));
+}
+
+@media screen and (width > 720px) {
+  .boxContent {
+    padding-inline: var(--space-xl);
+  }
+}

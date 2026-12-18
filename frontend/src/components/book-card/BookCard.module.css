@@ -12,3 +12,9 @@
   background-color: var(--mist-15);
   justify-self: center;
 }
+
+.popoverBtnGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
