@@ -1,10 +1,10 @@
 import { useOutletContext } from "react-router";
-import BookCard from "../book-card/BookCard";
+import BookCard from "../../components/book-card/BookCard";
 import styles from "./BookShelf.module.css";
-import NavButton from "../button/NavButton";
+import NavButton from "../../components/button/NavButton";
 import { deleteReview, fetchBookshelf, removeCurrentlyReading, removeRead, removeWantToRead } from "../../apiFacade";
 import { useState } from "react";
-import Review from "../review/Review";
+import Review from "../../components/review/Review";
 export default function BookShelf() {
   const { user, bookshelf, setBookshelf } = useOutletContext();
   const [errorMessage, setErrorMessage] = useState("");
@@ -54,7 +54,10 @@ export default function BookShelf() {
         )}
         {!bookshelf.currentlyReading && (
           <div>
-            <NavButton text="Find books" path="/all-books" />
+            <NavButton
+              text="Find books"
+              path="/all-books"
+            />
           </div>
         )}
       </div>
@@ -84,7 +87,10 @@ export default function BookShelf() {
         )}
         {!bookshelf.favorites.length && (
           <div>
-            <NavButton text="Find books" path="/all-books" />
+            <NavButton
+              text="Find books"
+              path="/all-books"
+            />
           </div>
         )}
       </div>
@@ -114,7 +120,10 @@ export default function BookShelf() {
         )}
         {!bookshelf.readBooks.length && (
           <div>
-            <NavButton text="Find books" path="/all-books" />
+            <NavButton
+              text="Find books"
+              path="/all-books"
+            />
           </div>
         )}
       </div>

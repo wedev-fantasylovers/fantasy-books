@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { SearchIcon } from "../icons/SearchIcon";
+import { SearchIcon } from "../../components/icons/SearchIcon";
 import styles from "./AllBooks.module.css";
-import InputField from "../input-field/InputField";
+import InputField from "../../components/input-field/InputField";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";

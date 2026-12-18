@@ -2,11 +2,11 @@ import { useOutletContext } from "react-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { deleteUser } from "../../apiFacade.js";
-import BoxContainer from "../ui/BoxContainer.jsx";
-import FormatDate from "../utils/formatDate.jsx";
+import BoxContainer from "../../components/ui/BoxContainer.jsx";
+import FormatDate from "../../components/utils/formatDate.jsx";
 import EditableName from "./EditableName.jsx";
-import CtaButton from "../button/CtaButton";
-import PopOver from "../ui/popover/PopOver.jsx";
+import CtaButton from "../../components/button/CtaButton";
+import PopOver from "../../components/ui/popover/PopOver.jsx";
 import styles from "./Profile.module.css";
 
 export default function Profile() {

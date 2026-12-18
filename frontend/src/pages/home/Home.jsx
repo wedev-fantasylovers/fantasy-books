@@ -1,8 +1,6 @@
-import Button from "../button/Button.jsx";
+import Button from "../../components/button/Button.jsx";
 import { useOutletContext } from "react-router";
-import CategoryLabel from "../category-label/CategoryLabel.jsx";
-import BookCard from "../book-card/BookCard.jsx";
-import { MoonIcon } from "../icons/MoonIcon.jsx";
+import BookCard from "../../components/book-card/BookCard.jsx";
 import styles from "./Home.module.css";
 
 export default function Home() {
