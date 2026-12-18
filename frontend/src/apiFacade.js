@@ -127,21 +127,20 @@ export async function fetchCurrentlyReading(userId, bookId) {
   }
 }
 export async function fetchWantToRead(userId, bookId) {
-  try {
-    const response = await fetch(`${API_URL}/users/${userId}/favorites/${bookId}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    const bookTitle = await response.json();
-    if (!response.ok) {
-      throw new Error("Could not add book");
+  const response = await fetch(`${API_URL}/users/${userId}/favorites/${bookId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const bookTitle = await response.json();
+  if (!response.ok) {
+    if (response.status === 403) {
+      throw new Error("You can not add more than ten book");
     }
-    return bookTitle;
-  } catch (error) {
-    console.error("Error adding book:", error);
+    throw new Error("Could not add book");
   }
+  return bookTitle;
 }
 
 export async function fetchRead(userId, bookId) {
