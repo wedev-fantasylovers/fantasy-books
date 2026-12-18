@@ -31,8 +31,8 @@ export default function BookShelf() {
           <p>Reviews</p>
         </div>
       </div>
+      <h3>{bookshelf.currentlyReading ? `I´m currently reading:` : `I´m not reading a book ringt now`}</h3>
       <div className={styles.info}>
-        <h3>{bookshelf.currentlyReading ? `I´m currently reading:` : `I´m not reading a book ringt now`}</h3>
         {bookshelf.currentlyReading && (
           <div className={styles.scrollcontainer}>
             <BookCard
@@ -54,16 +54,12 @@ export default function BookShelf() {
         )}
         {!bookshelf.currentlyReading && (
           <div>
-            <NavButton
-              text="Find books"
-              path="/all-books"
-            />
+            <NavButton text="Find books" path="/all-books" />
           </div>
         )}
       </div>
+      <h3>{bookshelf.favorites.length > 0 ? `Book´s i want to read:` : `I don´t have any book´s on my want to read list:`}</h3>
       <div className={styles.info}>
-        <h3>{bookshelf.favorites.length > 0 ? `Book´s i want to read:` : `I don´t have any book´s on my want to read list:`}</h3>
-
         {bookshelf.favorites && (
           <div className={styles.scrollcontainer}>
             {bookshelf.favorites.map((book) => (
@@ -88,15 +84,12 @@ export default function BookShelf() {
         )}
         {!bookshelf.favorites.length && (
           <div>
-            <NavButton
-              text="Find books"
-              path="/all-books"
-            />
+            <NavButton text="Find books" path="/all-books" />
           </div>
         )}
       </div>
+      <h3>{bookshelf.readBooks.length > 0 ? `Book´s I´ve read:` : `I have not read any book´s yet:`}</h3>
       <div className={styles.info}>
-        <h3>{bookshelf.readBooks.length > 0 ? `Book´s I´ve read:` : `I have not read any book´s yet:`}</h3>
         {bookshelf.readBooks && (
           <div className={styles.scrollcontainer}>
             {bookshelf.readBooks.map((book) => (
@@ -121,10 +114,7 @@ export default function BookShelf() {
         )}
         {!bookshelf.readBooks.length && (
           <div>
-            <NavButton
-              text="Find books"
-              path="/all-books"
-            />
+            <NavButton text="Find books" path="/all-books" />
           </div>
         )}
       </div>
