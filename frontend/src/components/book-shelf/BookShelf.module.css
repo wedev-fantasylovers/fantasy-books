@@ -9,17 +9,25 @@
 .bookshelfsection {
   padding-top: 6rem;
   display: grid;
-  gap: 3rem;
+  gap: 2rem;
   h1 {
     display: grid;
     justify-content: center;
   }
 }
+
 .info {
-  display: grid;
-  gap: 1rem;
-  > div {
+  --scroll-padding: 1rem;
+  scroll-snap-type: x mandatory;
+  overflow: auto;
+  overflow-x: auto;
+  padding-inline: 0 var(--scroll-padding);
+  scroll-padding-inline: var(--scroll-padding);
+
+  > * {
     display: flex;
     gap: 1rem;
+    flex-shrink: 0;
+    flex-basis: auto;
   }
 }

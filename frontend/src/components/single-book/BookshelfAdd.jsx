@@ -14,8 +14,13 @@ const bookSchema = z.object({
     error: "Please select a bookshelf",
   }),
 });
+const shelfToValue = {
+  "Currently reading": "currently_reading",
+  "Want to read": "want_to_read",
+  Read: "read",
+};
 
-export default function BookshelfAdd({ setAddedBook, id, title }) {
+export default function BookshelfAdd({ setAddedBook, id, title, shelves }) {
   const { user, setBookshelf } = useOutletContext();
   const userId = user?.user_id;
   const [shelf, setShelf] = useState("");
@@ -29,7 +34,7 @@ export default function BookshelfAdd({ setAddedBook, id, title }) {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(bookSchema),
-    defaultValues: {},
+    defaultValues: { bookshelf: shelfToValue[shelves?.[0]] },
   });
   const onSubmit = async (data) => {
     try {
@@ -64,7 +69,7 @@ export default function BookshelfAdd({ setAddedBook, id, title }) {
           setLeaveReview(true);
           if (!read) {
             setError("bookshelf", { message: "Failed to mark book as Read." });
-
+            setLeaveReview(false);
             return;
           }
         } catch (error) {
