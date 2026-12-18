@@ -49,33 +49,33 @@ CREATE USER fantasylover WITH PASSWORD 'magic'
 ```
 
 ### Oversigt over komponenter – komponenthierarki
-/fantasybooks
-├── /frontend
-│   ├── /src
-│   │   ├── /components        # UI Components (Forms, Navbar, Buttons etc.)
-│   │   ├── /pages             # App pages (Login, Home, All Books, Single Book, Bookshelf, Profile, Not Found Page)
-│   │   ├── global.css         # Global styles
-│   │   ├── App.jsx            # Main routing setup
-│   │   └── main.jsx           # React entry point
-│   ├── public/                # Public assets (icons, logos)
-│   ├── index.html             # Template HTML structure
-│   ├── vite.config.js         # Contains build and development settings for the Vite bundler
-│   └── package.json           # Lists frontend project dependencies, scripts, and metadata
-│
-├── /backend
-│   ├── /api-test              # Test HTTP-requests in Bruno
-│   ├── /database              # Database copy
-│   ├── /routes                # Express routes
-│   ├── /repositories          # Repository files
-│   ├── /services              # Service files
-│   ├── /controllers           # Controller files
-│   ├── /objects               # Classes: review.js , user.js
-│   ├── app.js                 # Main Express server entry
-│   ├── db.js                  # PG Pool
-│   └── package.json           # Lists backend project dependencies, scripts, and metadata for Node.js
-│   └── pseudocode.md          # Pseudocode for /services
-│
-└── README.md                  # Project docs
+```text
+fantasybooks/
+├── frontend/
+│   ├── src/
+│   │   ├── components/     # UI components
+│   │   ├── pages/          # App pages
+│   │   ├── global.css      # Global styles
+│   │   ├── App.jsx         # Main routing setup
+│   │   └── main.jsx        # React entry point
+│   ├── public/             # Public assets
+│   ├── index.html          # HTML template
+│   ├── vite.config.js      # Vite settings
+│   └── package.json        # Frontend dependencies and scripts
+├── backend/
+│   ├── api-test/           # Bruno HTTP requests
+│   ├── database/           # Database copy
+│   ├── routes/             # Express routes
+│   ├── repositories/       # Repository files
+│   ├── services/           # Service files
+│   ├── controllers/        # Controller files
+│   ├── objects/            # Classes (review.js, user.js)
+│   ├── app.js              # Express server entry point
+│   ├── db.js               # PostgreSQL pool
+│   ├── package.json        # Backend dependencies and scripts
+│   └── pseudocode.md       # Service pseudocode
+└── README.md               # Project documentation
+```
 
 ### Wireframes over alle sider / komponenter.
 
