@@ -35,13 +35,7 @@ export default function SingleBook() {
     <section>
       <NavBack> [ ← All books ]</NavBack>
       <BoxContainer>
-        {addedBook && (
-          <BookshelfAdd
-            setAddedBook={setAddedBook}
-            id={id}
-            title={singleBook.title}
-          />
-        )}
+        {addedBook && <BookshelfAdd setAddedBook={setAddedBook} id={id} title={singleBook.title} />}
         {!addedBook && (
           <>
             <div className={`heading ${styles.heading}`}>
@@ -53,18 +47,11 @@ export default function SingleBook() {
             </div>
             <div className={styles.bookContent}>
               <div>
-                <img
-                  className={styles.bookImage}
-                  src={singleBook.image}
-                  alt={`${singleBook.title} image`}
-                />
+                <img className={styles.bookImage} src={singleBook.image} alt={`${singleBook.title} image`} />
               </div>
 
               <div className={styles.bookDetails}>
-                <Rating
-                  score={averageRating}
-                  reviewsAmount={reviewsAmount}
-                />
+                <Rating score={averageRating} reviewsAmount={reviewsAmount} />
                 <div className={styles.bookDescription}>
                   <h2>Description</h2>
                   <p>{singleBook.description}</p>
@@ -82,21 +69,13 @@ export default function SingleBook() {
 
                 <div className={styles.bookCategories}>
                   {singleBook.categories.map((category) => (
-                    <CategoryLabel
-                      key={category.id}
-                      name={category.name}
-                    />
+                    <CategoryLabel key={category.id} name={category.name} />
                   ))}
                 </div>
                 <div className={styles.reviews}>
                   <Accordion title="Reviews">
                     {singleBook.reviews.map((review) => (
-                      <Review
-                        key={review.id}
-                        user={review.user}
-                        description={review.description}
-                        dateCreated={review.date_created}
-                      />
+                      <Review key={review.id} user={review.user} description={review.description} dateCreated={review.date_created} />
                     ))}
                   </Accordion>
                 </div>

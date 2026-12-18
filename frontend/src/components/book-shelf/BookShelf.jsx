@@ -2,9 +2,9 @@ import { useOutletContext } from "react-router";
 import BookCard from "../book-card/BookCard";
 import styles from "./BookShelf.module.css";
 import NavButton from "../button/NavButton";
-import PopOver from "../ui/pop-over/PopOver";
-import { fetchBookshelf, removeCurrentlyReading, removeRead, removeWantToRead } from "../../apiFacade";
+import { deleteReview, fetchBookshelf, removeCurrentlyReading, removeRead, removeWantToRead } from "../../apiFacade";
 import { useState } from "react";
+import Review from "../review/Review";
 export default function BookShelf() {
   const { user, bookshelf, setBookshelf } = useOutletContext();
   const [errorMessage, setErrorMessage] = useState("");
@@ -133,11 +133,22 @@ export default function BookShelf() {
           <h2>My reviews</h2>
           <div>
             {bookshelf.reviews.map((review) => (
-              <div key={review.id}>
-                <p>{review.book}</p>
-                <p>{review.rating}</p>
-                <p>{review.description}</p>
-              </div>
+              <Review
+                key={review.id}
+                dateCreated={review.dateCreated}
+                bookTitle={review.bookTitle}
+                rating={review.rating}
+                description={review.description}
+                bookshelf={true}
+                onClick={async () => {
+                  setErrorMessage("");
+                  const remove = await deleteReview(user.user_id, review.id);
+                  if (!remove) {
+                    setErrorMessage("Could not delete review");
+                  }
+                  setBookshelf(await fetchBookshelf(user.user_id));
+                }}
+              />
             ))}
           </div>
         </div>
