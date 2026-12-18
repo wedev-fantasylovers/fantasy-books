@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from "react-router";
 import styles from "./NavBack.module.css";
 
-export default function NavBack() {
+export default function NavBack({ children }) {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -12,7 +12,7 @@ export default function NavBack() {
       type="button"
       className={styles.navBack}
       onClick={goBack}>
-      [ ← Go Back ]
+      {children}
     </button>
   );
 }

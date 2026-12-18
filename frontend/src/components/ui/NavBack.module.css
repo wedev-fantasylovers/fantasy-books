@@ -3,9 +3,9 @@
   display: flex;
   flex-wrap: nowrap;
   width: fit-content;
-  grid-column: content;
   position: absolute;
-  top: var(--space-l);
+  top: var(--space-xxl);
+  left: 0;
   z-index: 8;
 
   &:hover {

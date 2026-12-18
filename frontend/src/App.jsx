@@ -4,7 +4,7 @@ import { fetchUser, fetchBooks, fetchSingleBook, fetchBookshelf, fetchCategories
 import "./App.css";
 import Footer from "./components/footer/Footer";
 import NavBar from "./components/navbar/NavBar";
-import NavBack from "./components/ui/NavBack";
+
 
 function App({ setIsLoggedIn }) {
   const [user, setUser] = useState(null);
@@ -35,7 +35,7 @@ function App({ setIsLoggedIn }) {
       <NavBar setIsLoggedIn={setIsLoggedIn} />
 
       <main>
-        <NavBack />
+        
         <Outlet context={{ user, setUser, books, bookshelf, categories, setBooks, setBookshelf, setIsLoggedIn }} />
       </main>
       <Footer />
