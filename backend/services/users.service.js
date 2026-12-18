@@ -58,6 +58,7 @@ export async function deleteUser(id) {
   await usersRepository.removeAllFavorites(id);
   await usersRepository.removeAllRead(id);
   await reviewsRepository.deleteAllReviews(id);
+  await usersRepository.removeBookshelf(id);
   return usersRepository.deleteUser(id);
 }
 

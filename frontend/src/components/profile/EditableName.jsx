@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
 import { API_URL } from "../../apiFacade";
+import { updateUser } from "../../apiFacade";
 import InputField from "../input-field/InputField.jsx";
 import styles from "./EditableName.module.css";
 import buttonStyles from "../button/Button.module.css";
@@ -24,13 +25,14 @@ const nameSchema = z.object({
 
 export default function EditableName({ user, setUser, onEditingChange }) {
   const [isEditing, setIsEditing] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
 
   const {
     register,
     handleSubmit,
     reset,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm({
     resolver: zodResolver(nameSchema),
     defaultValues: { firstname: user.firstname, lastname: user.lastname },
@@ -38,20 +40,15 @@ export default function EditableName({ user, setUser, onEditingChange }) {
 
   const onSubmit = async (data) => {
     try {
-      const response = await fetch(`${API_URL}/users/${user.user_id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!response.ok) throw new Error("Update failed.");
+      const updatedUser = await updateUser(user.user_id, data);
 
-      setUser({ ...user, ...data });
+      setUser(updatedUser);
+      setSuccessMessage("Your name was updated successfully.");
       setIsEditing(false);
       onEditingChange(false);
-    } catch (error) {
+    } catch {
       setError("root", { message: "Could not save, please try again." });
     }
-    // Spørg Peter om "root"
   };
 
   const cancel = () => {
@@ -71,6 +68,7 @@ export default function EditableName({ user, setUser, onEditingChange }) {
               type="button"
               id="fullname"
               onClick={() => {
+                setSuccessMessage("");
                 setIsEditing(true);
                 onEditingChange(true);
               }}>
@@ -78,6 +76,13 @@ export default function EditableName({ user, setUser, onEditingChange }) {
             </button>
           </div>
         </fieldset>
+        {successMessage && (
+          <p
+            className={styles.statusMsg}
+            role="status">
+            {successMessage}
+          </p>
+        )}
       </>
     );
   }
@@ -106,14 +111,14 @@ export default function EditableName({ user, setUser, onEditingChange }) {
       </fieldset>
 
       {errors.root && (
-        <div className={styles.errorMsg}>
+        <div className={styles.statusMsg}>
           {" "}
           <ErrorIcon /> <p>{errors.root.message}</p>{" "}
         </div>
       )}
 
       {errors.firstname && (
-        <div className={styles.errorMsg}>
+        <div className={styles.statusMsg}>
           {" "}
           <ErrorIcon />
           <p>{errors.firstname.message}</p>{" "}
@@ -121,25 +126,25 @@ export default function EditableName({ user, setUser, onEditingChange }) {
       )}
 
       {errors.lastname && (
-        <div className={styles.errorMsg}>
+        <div className={styles.statusMsg}>
           {" "}
           <ErrorIcon />
           <p>{errors.lastname.message}</p>{" "}
         </div>
       )}
-
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className={`${buttonStyles.button} ${buttonStyles.primary} easeShadow`}>
-        Save
-      </button>
-      <button
-        type="button"
-        onClick={cancel}
-        className={`${buttonStyles.button} ${buttonStyles.secondary} easeShadow`}>
-        Cancel
-      </button>
+      <div className={styles.btnGroup}>
+        <button
+          type="button"
+          onClick={cancel}
+          className={`${buttonStyles.button} ${buttonStyles.secondary} easeShadow`}>
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className={`${buttonStyles.button} ${buttonStyles.primary} easeShadow`}>
+          Save
+        </button>
+      </div>
     </form>
   );
 }

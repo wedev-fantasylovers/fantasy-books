@@ -17,3 +17,9 @@
     overflow: hidden;
   }
 }
+
+.btnGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
