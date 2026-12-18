@@ -6,6 +6,8 @@ export async function fetchUser(id) {
   return response.json();
 }
 
+// USER ***********************
+
 export async function createUser(data) {
   try {
     const response = await fetch(`${API_URL}/users`, {
@@ -22,6 +24,35 @@ export async function createUser(data) {
   }
 }
 
+export async function updateUser(id, data) {
+  const response = await fetch(`${API_URL}/users/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Could not update user (${response.status})`);
+  }
+
+  return response.json();
+}
+
+export async function deleteUser(id) {
+  try {
+    const response = await fetch(`${API_URL}/users/${id}`, {
+      method: "DELETE",
+    });
+    if (!response.ok) {
+      throw new Error(`Could not delete user (${response.status})`);
+    }
+    return true;
+  } catch (error) {
+    console.error("Error deleting user:", error);
+    return false;
+  }
+}
+
 export async function searchUser(username) {
   try {
     const response = await fetch(`${API_URL}/users/?search=${username}`);
@@ -30,6 +61,9 @@ export async function searchUser(username) {
     console.error("FETCH ERROR:", error);
   }
 }
+
+// BOOKS **********************'
+
 export async function fetchBooks(limit = 15, offset = 0) {
   try {
     const response = await fetch(`${API_URL}/books/?offset=${offset}&limit=${limit}`);
@@ -51,32 +85,6 @@ export async function fetchSingleBook(id) {
 
     if (!response.ok) {
       throw new Error("Failed to fetch single book");
-    }
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    console.error("FETCH ERROR:", error);
-  }
-}
-
-export async function fetchBookshelf(id) {
-  try {
-    const response = await fetch(`${API_URL}/users/${id}/bookshelf`);
-    if (!response.ok) {
-      throw new Error("Failed to fetch bookshelf");
-    }
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    console.error("FETCH ERROR:", error);
-  }
-}
-
-export async function fetchCategories() {
-  try {
-    const response = await fetch(`${API_URL}/categories`);
-    if (!response.ok) {
-      throw new Error("Failed to fetch categories");
     }
     const data = await response.json();
     return data;
@@ -109,6 +117,38 @@ export async function fetchCategoryBooks(id) {
   }
 }
 
+// CATEGORIES ******************
+
+export async function fetchCategories() {
+  try {
+    const response = await fetch(`${API_URL}/categories`);
+    if (!response.ok) {
+      throw new Error("Failed to fetch categories");
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("FETCH ERROR:", error);
+  }
+}
+
+// BOOKSHELF *************
+
+export async function fetchBookshelf(id) {
+  try {
+    const response = await fetch(`${API_URL}/users/${id}/bookshelf`);
+    if (!response.ok) {
+      throw new Error("Failed to fetch bookshelf");
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("FETCH ERROR:", error);
+  }
+}
+
+// Currently reading
+
 export async function fetchCurrentlyReading(userId, bookId) {
   try {
     const response = await fetch(`${API_URL}/users/${userId}/currently-reading/${bookId}`, {
@@ -126,6 +166,21 @@ export async function fetchCurrentlyReading(userId, bookId) {
     console.error("Error adding book:", error);
   }
 }
+
+export async function removeCurrentlyReading(userId) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/currently-reading/null`, {
+      method: "PATCH",
+    });
+    return response.ok;
+  } catch (error) {
+    console.error("Error removing book:", error);
+    return false;
+  }
+}
+
+// Want to read (favorites)
+
 export async function fetchWantToRead(userId, bookId) {
   const response = await fetch(`${API_URL}/users/${userId}/favorites/${bookId}`, {
     method: "PUT",
@@ -142,6 +197,23 @@ export async function fetchWantToRead(userId, bookId) {
   }
   return bookTitle;
 }
+
+export async function removeWantToRead(userId, bookId) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/favorites/${bookId}`, {
+      method: "DELETE",
+    });
+    if (!response.ok) {
+      throw new Error(`Could not remove book from read (${response.status})`);
+    }
+    return true;
+  } catch (error) {
+    console.error("Error removing book:", error);
+    return false;
+  }
+}
+
+// Read (finished reading)
 
 export async function fetchRead(userId, bookId) {
   const currentDate = new Date().toISOString().slice(0, 10);
@@ -164,6 +236,23 @@ export async function fetchRead(userId, bookId) {
   }
 }
 
+export async function removeRead(userId, bookId) {
+  try {
+    const response = await fetch(`${API_URL}/users/${userId}/read/${bookId}`, {
+      method: "DELETE",
+    });
+    if (!response.ok) {
+      throw new Error(`Could not remove book from read (${response.status})`);
+    }
+    return true;
+  } catch (error) {
+    console.error("Error removing book:", error);
+    return false;
+  }
+}
+
+// REVIEW *****************
+
 export async function createReview(userId, data) {
   try {
     const response = await fetch(`${API_URL}/users/${userId}/reviews`, {
@@ -180,49 +269,6 @@ export async function createReview(userId, data) {
     return succes;
   } catch (error) {
     console.error("Error adding review:", error);
-  }
-}
-
-//
-
-export async function removeCurrentlyReading(userId) {
-  try {
-    const response = await fetch(`${API_URL}/users/${userId}/currently-reading/null`, {
-      method: "PATCH",
-    });
-    return response.ok;
-  } catch (error) {
-    console.error("Error removing book:", error);
-    return false;
-  }
-}
-
-export async function removeWantToRead(userId, bookId) {
-  try {
-    const response = await fetch(`${API_URL}/users/${userId}/favorites/${bookId}`, {
-      method: "DELETE",
-    });
-    if (!response.ok) {
-      throw new Error(`Could not remove book from read (${response.status})`);
-    }
-    return true;
-  } catch (error) {
-    console.error("Error removing book:", error);
-    return false;
-  }
-}
-export async function removeRead(userId, bookId) {
-  try {
-    const response = await fetch(`${API_URL}/users/${userId}/read/${bookId}`, {
-      method: "DELETE",
-    });
-    if (!response.ok) {
-      throw new Error(`Could not remove book from read (${response.status})`);
-    }
-    return true;
-  } catch (error) {
-    console.error("Error removing book:", error);
-    return false;
   }
 }
 

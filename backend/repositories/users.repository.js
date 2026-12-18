@@ -36,7 +36,11 @@ export async function createUser(user) {
 }
 
 export async function updateUser(updatedUserData, id) {
-  const result = await pool.query(/*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`, [updatedUserData.firstname, updatedUserData.lastname, id]);
+  const result = await pool.query(/*sql*/ `UPDATE users SET firstname = $1, lastname = $2 WHERE user_id = $3 RETURNING user_id`, [
+    updatedUserData.firstname,
+    updatedUserData.lastname,
+    id,
+  ]);
 
   return result.rows[0]?.user_id ?? null;
 }
@@ -53,6 +57,12 @@ export async function deleteUser(id) {
 export async function createBookshelf(userId) {
   await pool.query(/*sql*/ `INSERT INTO users_bookshelf (user_id) VALUES ($1)`, [userId]);
 }
+
+export async function removeBookshelf(userId) {
+  await pool.query(`DELETE FROM users_bookshelf WHERE user_id = $1`, [userId]);
+}
+
+// CURRENTLY READING *******************
 
 export async function getCurrentlyReading(id) {
   const result = await pool.query(
@@ -78,7 +88,8 @@ export async function removeCurrentlyReading(userId) {
   const result = await pool.query(/*sql*/ `UPDATE users_bookshelf SET currently_reading_id = NULL WHERE user_id = $1`, [userId]);
   return result.rowCount > 0;
 }
-//USERS_READ
+
+//USERS_READ ***************************
 
 export async function getUsersRead(id) {
   const result = await pool.query(
@@ -101,7 +112,11 @@ WHERE users_read.user_id = $1;`,
 }
 
 export async function addRead(userId, bookId, finishDate) {
-  const result = await pool.query(/*sql*/ `INSERT INTO users_read (user_id, book_id, finish_date) VALUES ($1, $2, $3) RETURNING user_id, book_id`, [userId, bookId, finishDate]);
+  const result = await pool.query(/*sql*/ `INSERT INTO users_read (user_id, book_id, finish_date) VALUES ($1, $2, $3) RETURNING user_id, book_id`, [
+    userId,
+    bookId,
+    finishDate,
+  ]);
   return result.rows[0] ?? null;
 }
 
@@ -122,7 +137,8 @@ export async function removeAllRead(id) {
   );
   return result.rowCount > 0;
 }
-//USERS_FAVORITE
+
+//USER FAVORITES ***********************************
 export async function getUserFavorites(id) {
   const result = await pool.query(
     /*sql*/ `SELECT user_favorites.user_id, user_favorites.book_id, books.title AS book,  authors.firstname || ' ' || authors.lastname AS author FROM user_favorites

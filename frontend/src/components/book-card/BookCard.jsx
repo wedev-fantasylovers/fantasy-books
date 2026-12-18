@@ -2,7 +2,7 @@ import { useId } from "react";
 import styles from "./BookCard.module.css";
 import CtaButton from "../button/CtaButton";
 import NavButton from "../button/NavButton";
-import PopOver from "../ui/pop-over/PopOver";
+import PopOver from "../ui/popover/PopOver";
 
 export default function BookCard({ title, author, buttonText = "Read More", buttonPath = "/", bookshelf = false, shelfType, onRemove, ...props }) {
   const popoverId = useId();

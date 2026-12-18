@@ -34,7 +34,6 @@ fieldset.nameFieldset {
   display: flex;
   flex-direction: column;
   gap: var(--space-m);
-  margin-block-end: 0;
 
   input[type="text"] {
     max-width: 30rem;
@@ -42,7 +41,7 @@ fieldset.nameFieldset {
   }
 }
 
-.errorMsg {
+.statusMsg {
   color: var(--mist-50);
   text-shadow: 1px 1px 4px var(--berry);
   display: flex;
@@ -53,4 +52,10 @@ fieldset.nameFieldset {
   svg {
     filter: drop-shadow(1px 1px 4px var(--mist-25));
   }
+}
+
+.btnGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
 }
