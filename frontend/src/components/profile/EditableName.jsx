@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
-import { API_URL } from "../../apiFacade";
 import { updateUser } from "../../apiFacade";
 import InputField from "../input-field/InputField.jsx";
 import styles from "./EditableName.module.css";
