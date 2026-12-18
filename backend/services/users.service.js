@@ -79,10 +79,11 @@ export async function addFavorite(userId, bookId) {
   if (currentlyBook?.book_id === bookId) {
     await usersRepository.updateCurrentlyReading(null, userId);
   }
+  const favorites = await usersRepository.getUserFavorites(userId);
+  if (favorites.length > 10) throw new HTTPError(409, "You can only have 10 books in your bookshelf");
   const newFavoriteId = await usersRepository.addFavorite(userId, bookId);
   if (!newFavoriteId) return null;
-  const favorites = await usersRepository.getUserFavorites(userId);
-  if (favorites.length > 10) throw new HTTPError(403, "You can only have 10 books in your bookshelf");
+
   return newFavoriteId;
 }
 
