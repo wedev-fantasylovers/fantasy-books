@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { fetchBooks, fetchCategoryBooks } from "../../apiFacade";
-import CategoryLabel from "../category-label/CategoryLabel";
+import CategoryLabel from "../../components/category-label/CategoryLabel";
 import { useOutletContext } from "react-router";
 import styles from "./CategoryFilter.module.css";
 

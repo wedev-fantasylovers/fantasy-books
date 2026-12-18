@@ -1,5 +1,5 @@
-import InputField from "../input-field/InputField";
-import buttonStyles from "../button/Button.module.css";
+import InputField from "../../components/input-field/InputField";
+import buttonStyles from "../../components/button/Button.module.css";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -37,22 +37,47 @@ export default function SignUpForm({ setIsLoggedIn }) {
   return (
     <div>
       <h1>Create user</h1>
-      <form method="POST" onSubmit={handleSubmit(onSubmit)}>
+      <form
+        method="POST"
+        onSubmit={handleSubmit(onSubmit)}>
         <div>
           {errors.username && <p>{errors.username.message}</p>}
 
-          <InputField type="text" variant="dark" id="username" name="username" label="Username" {...register("username")} />
+          <InputField
+            type="text"
+            variant="dark"
+            id="username"
+            name="username"
+            label="Username"
+            {...register("username")}
+          />
         </div>
         <div>
           {errors.firstname && <p>{errors.firstname.message}</p>}
 
-          <InputField type="text" variant="dark" id="firstname" name="firstname" label="First name" {...register("firstname")} />
+          <InputField
+            type="text"
+            variant="dark"
+            id="firstname"
+            name="firstname"
+            label="First name"
+            {...register("firstname")}
+          />
         </div>
         <div>
           {errors.lastname && <p>{errors.lastname.message}</p>}
-          <InputField type="text" variant="dark" id="lastname" name="lastname" label="Last name" {...register("lastname")} />
+          <InputField
+            type="text"
+            variant="dark"
+            id="lastname"
+            name="lastname"
+            label="Last name"
+            {...register("lastname")}
+          />
         </div>
-        <button type="submit" className={buttonStyles.button}>
+        <button
+          type="submit"
+          className={buttonStyles.button}>
           Create user
         </button>
       </form>

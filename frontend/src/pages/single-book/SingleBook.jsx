@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router";
 import { deleteReview, fetchBookshelf, fetchSingleBook } from "../../apiFacade";
 
-import BoxContainer from "../ui/BoxContainer";
-import CategoryLabel from "../category-label/CategoryLabel";
-import CtaButton from "../button/CtaButton";
-import Rating from "../rating/Rating";
-import Accordion from "../accordion/Accordion";
-import Review from "../review/Review";
+import BoxContainer from "../../components/ui/BoxContainer";
+import CategoryLabel from "../../components/category-label/CategoryLabel";
+import CtaButton from "../../components/button/CtaButton";
+import Rating from "../../components/rating/Rating";
+import Accordion from "../../components/accordion/Accordion";
+import Review from "../../components/review/Review";
 import BookshelfAdd from "./BookshelfAdd";
-import NavBack from "../ui/NavBack";
+import NavBack from "../../components/ui/NavBack";
 import styles from "./SingleBook.module.css";
 import { useOutletContext } from "react-router";
 
@@ -47,7 +47,14 @@ export default function SingleBook() {
     <section>
       <NavBack> [ ← All books ]</NavBack>
       <BoxContainer>
-        {addedBook && <BookshelfAdd setAddedBook={setAddedBook} id={id} title={singleBook.title} shelves={shelves} />}
+        {addedBook && (
+          <BookshelfAdd
+            setAddedBook={setAddedBook}
+            id={id}
+            title={singleBook.title}
+            shelves={shelves}
+          />
+        )}
         {!addedBook && (
           <>
             {shelves.length > 0 && <p>On your bookshelf status: {shelves}</p>}
@@ -60,11 +67,18 @@ export default function SingleBook() {
             </div>
             <div className={styles.bookContent}>
               <div>
-                <img className={styles.bookImage} src={singleBook.image} alt={`${singleBook.title} image`} />
+                <img
+                  className={styles.bookImage}
+                  src={singleBook.image}
+                  alt={`${singleBook.title} image`}
+                />
               </div>
 
               <div className={styles.bookDetails}>
-                <Rating score={averageRating} reviewsAmount={reviewsAmount} />
+                <Rating
+                  score={averageRating}
+                  reviewsAmount={reviewsAmount}
+                />
                 <div className={styles.bookDescription}>
                   <h2>Description</h2>
                   <p>{singleBook.description}</p>
@@ -82,7 +96,10 @@ export default function SingleBook() {
 
                 <div className={styles.bookCategories}>
                   {singleBook.categories.map((category) => (
-                    <CategoryLabel key={category.id} name={category.name} />
+                    <CategoryLabel
+                      key={category.id}
+                      name={category.name}
+                    />
                   ))}
                 </div>
                 <div className={styles.reviews}>

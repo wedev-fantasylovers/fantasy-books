@@ -3,10 +3,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
 import { updateUser } from "../../apiFacade";
-import InputField from "../input-field/InputField.jsx";
+import InputField from "../../components/input-field/InputField.jsx";
 import styles from "./EditableName.module.css";
-import buttonStyles from "../button/Button.module.css";
-import { ErrorIcon } from "../icons/ErrorIcon.jsx";
+import buttonStyles from "../../components/button/Button.module.css";
+import { ErrorIcon } from "../../components/icons/ErrorIcon.jsx";
 
 const nameSchema = z.object({
   firstname: z

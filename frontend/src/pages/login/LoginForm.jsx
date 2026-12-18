@@ -1,5 +1,5 @@
-import InputField from "../input-field/InputField";
-import buttonStyles from "../button/Button.module.css";
+import InputField from "../../components/input-field/InputField";
+import buttonStyles from "../../components/button/Button.module.css";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";

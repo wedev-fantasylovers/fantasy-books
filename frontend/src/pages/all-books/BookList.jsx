@@ -1,6 +1,6 @@
 import { useOutletContext } from "react-router";
 import styles from "./BookList.module.css";
-import BookCard from "../book-card/BookCard";
+import BookCard from "../../components/book-card/BookCard";
 export default function BookList() {
   const { books } = useOutletContext();
   if (!books) return <p>Loading...</p>;
