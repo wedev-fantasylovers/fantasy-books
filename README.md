@@ -48,8 +48,36 @@ Download databasen som zipfil og unzip i din ønskede mappe. Oprett den i DBMS m
 CREATE USER fantasylover WITH PASSWORD 'magic'
 ```
 
-- Oversigt over komponenter – komponenthierarki.
-- Wireframes over alle sider / komponenter.
+### Oversigt over komponenter – komponenthierarki
+/fantasybooks
+├── /frontend
+│   ├── /src
+│   │   ├── /components        # UI Components (Forms, Navbar, Buttons etc.)
+│   │   ├── /pages             # App pages (Login, Home, All Books, Single Book, Bookshelf, Profile, Not Found Page)
+│   │   ├── global.css         # Global styles
+│   │   ├── App.jsx            # Main routing setup
+│   │   └── main.jsx           # React entry point
+│   ├── public/                # Public assets (icons, logos)
+│   ├── index.html             # Template HTML structure
+│   ├── vite.config.js         # Contains build and development settings for the Vite bundler
+│   └── package.json           # Lists frontend project dependencies, scripts, and metadata
+│
+├── /backend
+│   ├── /api-test              # Test HTTP-requests in Bruno
+│   ├── /database              # Database copy
+│   ├── /routes                # Express routes
+│   ├── /repositories          # Repository files
+│   ├── /services              # Service files
+│   ├── /controllers           # Controller files
+│   ├── /objects               # Classes: review.js , user.js
+│   ├── app.js                 # Main Express server entry
+│   ├── db.js                  # PG Pool
+│   └── package.json           # Lists backend project dependencies, scripts, and metadata for Node.js
+│   └── pseudocode.md          # Pseudocode for /services
+│
+└── README.md                  # Project docs
+
+### Wireframes over alle sider / komponenter.
 
 ---
 
